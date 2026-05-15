@@ -1,0 +1,229 @@
+{% extends 'catalogue/base.html' %}
+{% block title %}{{ component.part_number }} – {{ component.name }} | Palfinger Catalogue{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'catalogue:home' %}">Home</a></li>
+        {% for crumb in breadcrumbs %}
+        <li class="breadcrumb-item"><a href="{{ crumb.get_absolute_url }}">{{ crumb.name }}</a></li>
+        {% endfor %}
+        <li class="breadcrumb-item active">{{ component.part_number }}</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <!-- Left: Image + Identity -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body text-center p-4" style="background:#f8f8f8; border-radius: 8px;">
+                {% if component.image %}
+                <img src="{{ component.image.url }}" class="img-fluid" style="max-height:260px; object-fit:contain;" alt="{{ component.name }}">
+                {% else %}
+                <div class="py-4">
+                    <i class="bi bi-cpu text-muted" style="font-size:6rem;"></i>
+                    <p class="text-muted small mt-2">No image available</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <table class="table table-sm mb-0">
+                    <tbody>
+                        <tr>
+                            <td class="text-muted" style="width:45%;">Part Number</td>
+                            <td><code class="fw-bold fs-6">{{ component.part_number }}</code></td>
+                        </tr>
+                        <tr>
+                            <td class="text-muted">Type</td>
+                            <td><span class="badge category-badge">{{ component.category_root.name }}</span></td>
+                        </tr>
+                        {% if component.subcategory %}
+                        <tr>
+                            <td class="text-muted">Subcategory</td>
+                            <td>
+                                <a href="{{ component.subcategory.get_absolute_url }}" class="text-danger text-decoration-none">
+                                    {{ component.subcategory.name }}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if component.protection_degree %}
+                        <tr>
+                            <td class="text-muted">Protection</td>
+                            <td><span class="badge bg-success">{{ component.protection_degree }}</span></td>
+                        </tr>
+                        {% endif %}
+                        {% if component.temperature_range %}
+                        <tr>
+                            <td class="text-muted">Temp. Range</td>
+                            <td>{{ component.temperature_range }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+                {% if component.datasheet_url %}
+                <a href="{{ component.datasheet_url }}" target="_blank" class="btn btn-outline-danger btn-sm w-100 mt-3">
+                    <i class="bi bi-file-earmark-pdf me-2"></i>Datasheet
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Details -->
+    <div class="col-lg-8">
+        <div class="mb-3">
+            <h3 class="fw-bold mb-1">{{ component.name }}</h3>
+            {% if component.description %}
+            <p class="text-muted">{{ component.description }}</p>
+            {% endif %}
+        </div>
+
+        <!-- Electrical Data -->
+        {% if component.voltage or component.current or component.power or component.protection_class %}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
+                <i class="bi bi-lightning-charge-fill text-warning"></i> Electrical Data
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm spec-table mb-0">
+                    <tbody>
+                        {% if component.voltage %}
+                        <tr><td>Supply Voltage</td><td>{{ component.voltage }}</td></tr>
+                        {% endif %}
+                        {% if component.current %}
+                        <tr><td>Current Consumption</td><td>{{ component.current }}</td></tr>
+                        {% endif %}
+                        {% if component.power %}
+                        <tr><td>Power</td><td>{{ component.power }}</td></tr>
+                        {% endif %}
+                        {% if component.protection_class %}
+                        <tr><td>Protection Class</td><td>{{ component.protection_class }}</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Housing / Mechanical -->
+        {% if component.housing_material or component.housing_dimensions or component.weight %}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
+                <i class="bi bi-box-seam text-secondary"></i> Housing & Mechanical
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm spec-table mb-0">
+                    <tbody>
+                        {% if component.housing_material %}
+                        <tr><td>Housing Material</td><td>{{ component.housing_material }}</td></tr>
+                        {% endif %}
+                        {% if component.housing_dimensions %}
+                        <tr><td>Dimensions</td><td>{{ component.housing_dimensions }}</td></tr>
+                        {% endif %}
+                        {% if component.weight %}
+                        <tr><td>Weight</td><td>{{ component.weight }}</td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Connector / Interface -->
+        {% if component.connector_type or component.pin_configuration or component.cable_length %}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
+                <i class="bi bi-plug-fill text-primary"></i> Connector & Interface
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm spec-table mb-0">
+                    <tbody>
+                        {% if component.connector_type %}
+                        <tr><td>Connector Type</td><td>{{ component.connector_type }}</td></tr>
+                        {% endif %}
+                        {% if component.pin_configuration %}
+                        <tr><td>Pin Configuration</td><td>{{ component.pin_configuration }}</td></tr>
+                        {% endif %}
+                        {% if component.cable_length %}
+                        <tr><td>Cable Length</td><td>{{ component.cable_length }}</td></tr>
+                        {% endif %}
+                        {% if component.colors %}
+                        <tr>
+                            <td>Colors</td>
+                            <td>
+                                {% for color in component.colors.split %}
+                                <span class="badge me-1"
+                                      style="background:{% if 'Red' in color %}#dc3545{% elif 'Green' in color %}#198754{% elif 'Yellow' in color %}#ffc107; color:#000{% elif 'Blue' in color %}#0d6efd{% else %}#6c757d{% endif %};">
+                                    {{ color|cut:',' }}
+                                </span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Technical Specifications -->
+        {% if component.specifications.exists %}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
+                <i class="bi bi-clipboard-data text-danger"></i> Technical Specifications
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm spec-table mb-0">
+                    <tbody>
+                        {% for spec in component.specifications.all %}
+                        <tr>
+                            <td>{{ spec.key }}</td>
+                            <td>{{ spec.display_value }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Admin quick link -->
+        <div class="text-end mt-2">
+            <a href="/admin/catalogue/component/{{ component.pk }}/change/" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-pencil me-1"></i>Edit in Admin
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Related Components -->
+{% if related_components %}
+<hr class="my-4">
+<h5 class="fw-bold mb-3 text-muted text-uppercase" style="letter-spacing:1px;font-size:0.8rem;">
+    Related in {{ component.category.name }}
+</h5>
+<div class="row g-3">
+    {% for rel in related_components %}
+    <div class="col-md-3">
+        <div class="card component-card h-100">
+            <div class="card-body p-2 text-center">
+                {% if rel.image %}
+                <img src="{{ rel.image.url }}" class="img-fluid mb-2" style="height:80px;object-fit:contain;" alt="{{ rel.name }}">
+                {% else %}
+                <i class="bi bi-cpu text-muted fs-2 d-block mb-2"></i>
+                {% endif %}
+                <span class="badge part-number-badge d-block mb-1" style="font-size:0.7rem;">{{ rel.part_number }}</span>
+                <div class="small fw-semibold">{{ rel.name }}</div>
+            </div>
+            <a href="{{ rel.get_absolute_url }}" class="stretched-link"></a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

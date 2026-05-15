@@ -1,0 +1,23 @@
+/* Palfinger Sensor Catalogue – custom overrides */
+
+/* Ensure stretched-link works inside cards with position:relative */
+.component-card { position: relative; }
+
+/* Spec table row hover */
+.spec-table tbody tr:hover { background: #fdf5f5; }
+
+/* Admin link subtle style */
+a[href*="/admin/"] { opacity: 0.6; }
+a[href*="/admin/"]:hover { opacity: 1; }
+
+/* Badge pill for part numbers */
+.part-number-badge {
+    letter-spacing: 1px;
+    font-size: 0.78rem;
+    padding: 3px 8px;
+}
+
+/* Responsive card grid */
+@media (max-width: 576px) {
+    .component-card .card-img-top { height: 120px; }
+}

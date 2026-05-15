@@ -1,0 +1,130 @@
+from django.db import models
+from django.urls import reverse
+from django.utils.text import slugify
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=200, unique=True, blank=True)
+    parent = models.ForeignKey(
+        'self',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='children',
+    )
+    description = models.TextField(blank=True)
+    icon = models.CharField(max_length=100, blank=True, help_text='Bootstrap icon class e.g. bi-activity')
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        verbose_name_plural = 'Categories'
+        ordering = ['order', 'name']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        if self.parent:
+            return f'{self.parent.name} → {self.name}'
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse('catalogue:category', kwargs={'slug': self.slug})
+
+    @property
+    def is_root(self):
+        return self.parent is None
+
+    @property
+    def full_path(self):
+        if self.parent:
+            return f'{self.parent.name} / {self.name}'
+        return self.name
+
+
+class Component(models.Model):
+    part_number = models.CharField(max_length=50, unique=True, db_index=True)
+    name = models.CharField(max_length=200)
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.CASCADE,
+        related_name='components',
+    )
+    description = models.TextField(blank=True)
+    image = models.ImageField(upload_to='components/', null=True, blank=True)
+
+    # Electrical
+    voltage = models.CharField(max_length=100, blank=True)
+    current = models.CharField(max_length=100, blank=True)
+    power = models.CharField(max_length=100, blank=True)
+    protection_class = models.CharField(max_length=50, blank=True)
+
+    # Mechanical / Housing
+    housing_material = models.CharField(max_length=200, blank=True)
+    housing_dimensions = models.CharField(max_length=200, blank=True)
+    weight = models.CharField(max_length=50, blank=True)
+    protection_degree = models.CharField(max_length=50, blank=True, help_text='e.g. IP67')
+    temperature_range = models.CharField(max_length=100, blank=True)
+
+    # Connectivity
+    connector_type = models.CharField(max_length=100, blank=True)
+    pin_configuration = models.TextField(blank=True)
+    cable_length = models.CharField(max_length=100, blank=True)
+
+    # Signal Devices specific
+    colors = models.CharField(max_length=200, blank=True)
+
+    # Meta
+    datasheet_url = models.URLField(blank=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['part_number']
+
+    def __str__(self):
+        return f'{self.part_number} – {self.name}'
+
+    def get_absolute_url(self):
+        return reverse('catalogue:component_detail', kwargs={'part_number': self.part_number})
+
+    @property
+    def category_root(self):
+        if self.category.parent:
+            return self.category.parent
+        return self.category
+
+    @property
+    def subcategory(self):
+        if self.category.parent:
+            return self.category
+        return None
+
+
+class Specification(models.Model):
+    component = models.ForeignKey(
+        Component,
+        on_delete=models.CASCADE,
+        related_name='specifications',
+    )
+    key = models.CharField(max_length=200)
+    value = models.CharField(max_length=500)
+    unit = models.CharField(max_length=50, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'key']
+
+    def __str__(self):
+        unit_str = f' {self.unit}' if self.unit else ''
+        return f'{self.key}: {self.value}{unit_str}'
+
+    @property
+    def display_value(self):
+        if self.unit:
+            return f'{self.value} {self.unit}'
+        return self.value

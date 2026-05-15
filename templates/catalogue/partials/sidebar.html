@@ -1,0 +1,24 @@
+<nav class="nav flex-column mb-4">
+    <div class="text-uppercase text-muted small fw-bold mb-2 px-2">Categories</div>
+    {% for root in root_categories %}
+    <div class="mb-1">
+        <a href="{% url 'catalogue:category' root.slug %}"
+           class="nav-link d-flex align-items-center fw-semibold
+                  {% if request.resolver_match.kwargs.slug == root.slug %}active{% endif %}">
+            {% if root.icon %}<i class="bi {{ root.icon }} me-2"></i>{% endif %}
+            {{ root.name }}
+        </a>
+        {% if root.children.exists %}
+        <div class="ms-3">
+            {% for child in root.children.all %}
+            <a href="{% url 'catalogue:category' child.slug %}"
+               class="nav-link py-1 small
+                      {% if request.resolver_match.kwargs.slug == child.slug %}active{% endif %}">
+                <i class="bi bi-chevron-right me-1" style="font-size:0.65rem;"></i>{{ child.name }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</nav>
