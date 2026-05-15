@@ -1,24 +1,37 @@
-<nav class="nav flex-column mb-4">
-    <div class="text-uppercase text-muted small fw-bold mb-2 px-2">Categories</div>
+<style>
+.sidebar-l1 { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+.sidebar-l2 { font-size: 0.82rem; padding: 3px 8px 3px 20px; border-radius: 4px; display: block; color: #444; text-decoration: none; }
+.sidebar-l2:hover, .sidebar-l2.active { background: #ffe5e5; color: #c0000a; }
+.sidebar-l3 { font-size: 0.78rem; padding: 2px 8px 2px 32px; border-radius: 4px; display: block; color: #666; text-decoration: none; }
+.sidebar-l3:hover, .sidebar-l3.active { background: #fff0f0; color: #c0000a; }
+.sidebar-divider { border-top: 1px solid #eee; margin: 8px 0; }
+</style>
+
+<nav class="nav flex-column mb-4" style="gap:1px;">
     {% for root in root_categories %}
-    <div class="mb-1">
+
+    <div class="d-flex align-items-center px-2 mt-3 mb-1">
+        {% if root.icon %}<i class="bi {{ root.icon }} text-danger me-2" style="font-size:0.9rem;"></i>{% endif %}
         <a href="{% url 'catalogue:category' root.slug %}"
-           class="nav-link d-flex align-items-center fw-semibold
-                  {% if request.resolver_match.kwargs.slug == root.slug %}active{% endif %}">
-            {% if root.icon %}<i class="bi {{ root.icon }} me-2"></i>{% endif %}
+           class="sidebar-l1 text-decoration-none {% if current_slug == root.slug %}text-danger{% else %}text-dark{% endif %}">
             {{ root.name }}
         </a>
-        {% if root.children.exists %}
-        <div class="ms-3">
-            {% for child in root.children.all %}
-            <a href="{% url 'catalogue:category' child.slug %}"
-               class="nav-link py-1 small
-                      {% if request.resolver_match.kwargs.slug == child.slug %}active{% endif %}">
-                <i class="bi bi-chevron-right me-1" style="font-size:0.65rem;"></i>{{ child.name }}
-            </a>
-            {% endfor %}
-        </div>
-        {% endif %}
     </div>
+
+    {% for child in root.children.all %}
+    <a href="{% url 'catalogue:category' child.slug %}"
+       class="sidebar-l2 {% if current_slug == child.slug %}active{% endif %}">
+        {{ child.name }}
+    </a>
+
+    {% for grandchild in child.children.all %}
+    <a href="{% url 'catalogue:category' grandchild.slug %}"
+       class="sidebar-l3 {% if current_slug == grandchild.slug %}active{% endif %}">
+        <i class="bi bi-chevron-right me-1" style="font-size:0.6rem;opacity:0.5;"></i>{{ grandchild.name }}
+    </a>
+    {% endfor %}
+
+    {% endfor %}
+
     {% endfor %}
 </nav>

@@ -25,7 +25,8 @@ class ComponentListSerializer(serializers.ModelSerializer):
         model = Component
         fields = (
             'id', 'part_number', 'name', 'category', 'category_name',
-            'category_root', 'voltage', 'connector_type', 'image', 'updated_at',
+            'category_root', 'interface', 'resolution', 'voltage',
+            'connector_type', 'image', 'updated_at',
         )
 
 
@@ -46,6 +47,7 @@ class ComponentDetailSerializer(serializers.ModelSerializer):
             'voltage', 'current', 'power', 'protection_class',
             'housing_material', 'housing_dimensions', 'weight',
             'protection_degree', 'temperature_range',
+            'interface', 'resolution', 'max_range', 'node_address',
             'connector_type', 'pin_configuration', 'cable_length',
             'colors', 'datasheet_url',
             'specifications', 'created_at', 'updated_at',

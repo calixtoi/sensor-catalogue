@@ -24,10 +24,15 @@ def search(request):
             Q(name__icontains=query) |
             Q(description__icontains=query) |
             Q(category__name__icontains=query) |
+            Q(category__parent__name__icontains=query) |
             Q(specifications__value__icontains=query) |
+            Q(interface__icontains=query) |
+            Q(resolution__icontains=query) |
+            Q(node_address__icontains=query) |
+            Q(max_range__icontains=query) |
             Q(voltage__icontains=query) |
             Q(connector_type__icontains=query)
-        ).select_related('category', 'category__parent').distinct()
+        ).select_related('category', 'category__parent', 'category__parent__parent').distinct()
 
     return render(request, 'catalogue/search_results.html', {
         'results': results,

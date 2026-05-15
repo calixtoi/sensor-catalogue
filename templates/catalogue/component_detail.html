@@ -83,6 +83,44 @@
             {% endif %}
         </div>
 
+        <!-- Sensor / Interface Data -->
+        {% if component.interface or component.resolution or component.max_range or component.node_address %}
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
+                <i class="bi bi-diagram-3-fill text-danger"></i> Sensor Interface
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-sm spec-table mb-0">
+                    <tbody>
+                        {% if component.interface %}
+                        <tr>
+                            <td>Interface</td>
+                            <td>
+                                {% if component.interface == 'CO-Safety' %}
+                                <span class="badge bg-success">{{ component.interface }}</span>
+                                {% elif '20mA' in component.interface %}
+                                <span class="badge bg-primary">{{ component.interface }}</span>
+                                {% else %}
+                                <span class="badge bg-secondary">{{ component.interface }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endif %}
+                        {% if component.resolution %}
+                        <tr><td>Resolution</td><td>{{ component.resolution }}</td></tr>
+                        {% endif %}
+                        {% if component.max_range %}
+                        <tr><td>Max Measurement Range</td><td>{{ component.max_range }}</td></tr>
+                        {% endif %}
+                        {% if component.node_address %}
+                        <tr><td>CANopen Node Address</td><td><code>{{ component.node_address }}</code></td></tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
         <!-- Electrical Data -->
         {% if component.voltage or component.current or component.power or component.protection_class %}
         <div class="card border-0 shadow-sm mb-3">

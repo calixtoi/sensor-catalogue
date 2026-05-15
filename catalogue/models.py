@@ -77,6 +77,12 @@ class Component(models.Model):
     # Signal Devices specific
     colors = models.CharField(max_length=200, blank=True)
 
+    # Sensor interface / measurement
+    interface = models.CharField(max_length=100, blank=True, help_text='e.g. CO-Safety, 4...20mA, SSI')
+    resolution = models.CharField(max_length=100, blank=True, help_text='e.g. 1mm, 14 Bit/360°')
+    max_range = models.CharField(max_length=100, blank=True, help_text='e.g. 3500mm')
+    node_address = models.CharField(max_length=50, blank=True, help_text='CANopen node address e.g. 0x21')
+
     # Meta
     datasheet_url = models.URLField(blank=True)
     is_active = models.BooleanField(default=True)
@@ -94,15 +100,27 @@ class Component(models.Model):
 
     @property
     def category_root(self):
-        if self.category.parent:
-            return self.category.parent
-        return self.category
+        current = self.category
+        while current.parent:
+            current = current.parent
+        return current
 
     @property
     def subcategory(self):
-        if self.category.parent:
-            return self.category
-        return None
+        """Second-level ancestor (direct child of root)."""
+        current = self.category
+        while current.parent and current.parent.parent:
+            current = current.parent
+        return current if current.parent else None
+
+    @property
+    def category_ancestors(self):
+        """Full ancestor chain from root down to (not including) the direct category."""
+        crumbs, current = [], self.category.parent
+        while current:
+            crumbs.insert(0, current)
+            current = current.parent
+        return crumbs
 
 
 class Specification(models.Model):

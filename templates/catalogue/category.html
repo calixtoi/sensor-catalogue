@@ -66,12 +66,79 @@
         {{ components.count }} Component{{ components.count|pluralize }}
     </h5>
     <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
-        <input type="hidden" name="category" value="{{ category.slug }}">
         <input class="form-control form-control-sm" type="search" name="q" placeholder="Filter…" style="width:180px;">
         <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-search"></i></button>
     </form>
 </div>
 
+{% comment %}Detect whether components have sensor-specific fields (interface/resolution) for table vs card layout{% endcomment %}
+{% with first=components.first %}
+{% if first.interface or first.resolution %}
+
+{# Table layout for structured sensor variants #}
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Part Number</th>
+                    <th>Interface</th>
+                    <th>Resolution</th>
+                    <th>Connection</th>
+                    {% if first.node_address %}
+                    <th>Node Address</th>
+                    {% endif %}
+                    {% if first.max_range %}
+                    <th>Max Range</th>
+                    {% endif %}
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for comp in components %}
+                <tr>
+                    <td>
+                        <code class="fw-bold" style="font-size:0.9rem;">{{ comp.part_number }}</code>
+                    </td>
+                    <td>
+                        {% if comp.interface == 'CO-Safety' %}
+                        <span class="badge bg-success">{{ comp.interface }}</span>
+                        {% elif '20mA' in comp.interface %}
+                        <span class="badge bg-primary">{{ comp.interface }}</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{{ comp.interface }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted small">{{ comp.resolution }}</td>
+                    <td class="small">
+                        {% if comp.cable_length %}<span class="text-muted">{{ comp.cable_length }}</span>{% endif %}
+                        {% if comp.connector_type %} — {{ comp.connector_type }}{% endif %}
+                    </td>
+                    {% if first.node_address %}
+                    <td>
+                        {% if comp.node_address %}
+                        <code class="text-secondary">{{ comp.node_address }}</code>
+                        {% else %}<span class="text-muted">—</span>{% endif %}
+                    </td>
+                    {% endif %}
+                    {% if first.max_range %}
+                    <td class="text-muted small">{{ comp.max_range }}</td>
+                    {% endif %}
+                    <td class="text-end">
+                        <a href="{{ comp.get_absolute_url }}" class="btn btn-sm btn-outline-danger">
+                            View <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% else %}
+
+{# Card layout for other components #}
 <div class="row g-3">
     {% for comp in components %}
     <div class="col-md-6 col-lg-4">
@@ -103,6 +170,9 @@
     </div>
     {% endfor %}
 </div>
+
+{% endif %}
+{% endwith %}
 {% endif %}
 
 {% if not subcategories and not components %}

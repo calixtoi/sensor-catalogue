@@ -23,9 +23,10 @@ class ComponentResource(resources.ModelResource):
         import_id_fields = ('part_number',)
         fields = (
             'part_number', 'name', 'category', 'description',
-            'voltage', 'connector_type', 'housing_material',
-            'housing_dimensions', 'colors', 'protection_degree',
-            'temperature_range',
+            'interface', 'resolution', 'max_range', 'node_address',
+            'voltage', 'connector_type', 'cable_length',
+            'housing_material', 'housing_dimensions',
+            'colors', 'protection_degree', 'temperature_range',
         )
 
 
@@ -45,14 +46,17 @@ class CategoryAdmin(admin.ModelAdmin):
 @admin.register(Component)
 class ComponentAdmin(ImportExportModelAdmin):
     resource_class = ComponentResource
-    list_display = ('part_number', 'name', 'category', 'voltage', 'connector_type', 'is_active', 'updated_at')
-    list_filter = ('category', 'is_active', 'connector_type')
-    search_fields = ('part_number', 'name', 'description')
+    list_display = ('part_number', 'name', 'category', 'interface', 'resolution', 'connector_type', 'is_active', 'updated_at')
+    list_filter = ('category', 'is_active', 'interface', 'connector_type')
+    search_fields = ('part_number', 'name', 'description', 'interface', 'node_address')
     readonly_fields = ('created_at', 'updated_at')
     inlines = [SpecificationInline]
     fieldsets = (
         ('Identity', {
             'fields': ('part_number', 'name', 'category', 'description', 'image', 'is_active'),
+        }),
+        ('Sensor / Interface', {
+            'fields': ('interface', 'resolution', 'max_range', 'node_address'),
         }),
         ('Electrical', {
             'fields': ('voltage', 'current', 'power', 'protection_class'),
