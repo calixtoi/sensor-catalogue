@@ -44,6 +44,9 @@ class Command(BaseCommand):
     #  Category tree                                                       #
     # ------------------------------------------------------------------ #
     def _build_categories(self):
+        # One-time slug/name fix: "SL00/GS80ii" was a typo
+        Category.objects.filter(slug='sl00-gs80ii').update(slug='sl00-gs80', name='SL00/GS80')
+
         # ── L1 roots ──────────────────────────────────────────────────
         sensors = _cat('Sensors', 'sensors', icon='bi-cpu', order=1)
         signal = _cat('Signal Devices', 'signal-devices', icon='bi-lightbulb', order=2)
@@ -69,15 +72,220 @@ class Command(BaseCommand):
                     parent=pos_dist, icon='bi-droplet-half', order=3)
 
         # ── L4: Rope encoder type variants ───────────────────────────
-        self.cats['sl00-gs80ii'] = _cat('SL00/GS80ii', 'sl00-gs80ii', parent=rope, order=1)
-        self.cats['sl00-gs130'] = _cat('SL00/GS130', 'sl00-gs130', parent=rope, order=2)
-        self.cats['sl00-gs160'] = _cat('SL00/GS160', 'sl00-gs160', parent=rope, order=3)
-        self.cats['sl00-gs210'] = _cat('SL00/GS210', 'sl00-gs210', parent=rope, order=4)
-        self.cats['sl30-gs86'] = _cat('SL30/GS86', 'sl30-gs86', parent=rope, order=5)
-        self.cats['sl30-gs130'] = _cat('SL30/GS130', 'sl30-gs130', parent=rope, order=6)
+        self.cats['sl00-gs80'] = _cat(
+            'SL00/GS80', 'sl00-gs80', parent=rope, order=1,
+            description=(
+                'Magnetic sensor system, 16:1 backlash-free gearbox. '
+                'Housing dimensions: □80mm. '
+                'Compact plastic housing with MH-II-GS60 Encoder. '
+                'Used for outrigger length measurement. SIL available.'
+            ))
+        self.cats['sl00-gs130'] = _cat(
+            'SL00/GS130', 'sl00-gs130', parent=rope, order=2,
+            description=(
+                'Magnetic sensor system, 16:1 backlash-free gearbox. '
+                'Housing dimensions: □130mm. '
+                'Compact plastic housing with MH-II-GS60 Encoder. '
+                'Used for outrigger length measurement. SIL available.'
+            ))
+        self.cats['sl00-gs160'] = _cat(
+            'SL00/GS160', 'sl00-gs160', parent=rope, order=3,
+            description=(
+                'Magnetic sensor system, 32:1 backlash-free gearbox. '
+                'Drum diameter: 160mm. '
+                'Robust design, open drum with MH-II-GS60 Encoder. '
+                'Used for extension length measurement. SIL available.'
+            ))
+        self.cats['sl00-gs210'] = _cat(
+            'SL00/GS210', 'sl00-gs210', parent=rope, order=4,
+            description=(
+                'Magnetic sensor system, 32:1 backlash-free gearbox. '
+                'Drum diameter: 206mm. '
+                'Robust design, open drum with MH-II-GS60 Encoder. '
+                'Used for extension length measurement. SIL available.'
+            ))
+        self.cats['sl30-gs86'] = _cat(
+            'SL30/GS86', 'sl30-gs86', parent=rope, order=5,
+            description=(
+                'Magnetic sensor system, 64:1 backlash-free gearbox. '
+                'Housing dimensions: □86mm. '
+                'Robust design, high accuracy with MH-II-GS60 Encoder. '
+                'Used for extension length measurement. SIL available.'
+            ))
+        self.cats['sl30-gs130'] = _cat(
+            'SL30/GS130', 'sl30-gs130', parent=rope, order=6,
+            description=(
+                'Magnetic sensor system, 64:1 backlash-free gearbox. '
+                'Housing dimensions: □130mm. '
+                'Robust design, high accuracy with MH-II-GS60 Encoder. '
+                'Used for extension length measurement. SIL available.'
+            ))
 
-        # ── Leaf categories (L3 or L2 directly used by components) ───
-        self.cats['linear-encoder-cylinder'] = cylinder
+        # ── L4: Cylinder HLT1100 type variants ───────────────────────
+        self.cats['hlt1100-40mm'] = _cat(
+            'HLT1100 – Ø56×L40mm', 'hlt1100-40mm', parent=cylinder, order=1,
+            description=(
+                'Magnetostriction sensor, Ø56mm × L = 40mm. '
+                'Robust stainless-steel housing. '
+                'Used for outrigger length measurement. SIL available.'
+            ))
+        self.cats['hlt1100-63mm'] = _cat(
+            'HLT1100 – Ø56×L63mm', 'hlt1100-63mm', parent=cylinder, order=2,
+            description=(
+                'Magnetostriction sensor, Ø56mm × L = 63mm. '
+                'Robust stainless-steel housing. '
+                'Used for slewing angle measurement. SIL available.'
+            ))
+        self.cats['hlt1100-21mm'] = _cat(
+            'HLT1100 – Ø48×L21mm', 'hlt1100-21mm', parent=cylinder, order=3,
+            description=(
+                'Magnetostriction sensor, Ø48mm × L = 21mm. '
+                'For full cylinder integration. '
+                'Used for boom angle measurement. SIL available.'
+            ))
+
+        # ── ITS-65 subcategory under Tank Sensor ─────────────────────
+        self.cats['its-65'] = _cat(
+            'ITS-65', 'its-65', parent=tank, order=1,
+            description=(
+                'Capacitive sensor system, flange diameter 65mm. '
+                'Robust aluminium housing. Detects filling level and '
+                'medium temperature in hydraulic tanks.'
+            ))
+
+        # ── L3: Object Detection — design families ────────────────────
+        cylindrical = _cat(
+            'Cylindrical Design', 'cylindrical-design',
+            parent=obj_det, icon='bi-circle', order=1,
+            description=(
+                'Inductive sensor system. Cylindrical M18 housing. '
+                'Flush mountable. Types: IFC, IG/IGC, XS1N. '
+                'Detection of steel, stainless steel, brass, aluminium and copper.'
+            ))
+        rectangular = _cat(
+            'Rectangular Design', 'rectangular-design',
+            parent=obj_det, icon='bi-grid-1x2', order=2,
+            description=(
+                'Inductive sensor system. Rectangular housing. '
+                'Flush mountable. Detection of Fe-Metal. Types: XS7, IL.'
+            ))
+        pressure_resistant = _cat(
+            'Pressure-Resistant Design', 'pressure-resistant-design',
+            parent=obj_det, icon='bi-shield-fill', order=3,
+            description=(
+                'Inductive sensor system. M12 × 1 / L = 64mm housing. '
+                'Flush mountable. Pressure-resistant up to 500 bar. '
+                'Precise detection of Fe-Metal. Types: KJD, BHS.'
+            ))
+        self.cats['ub1000'] = _cat(
+            'UB1000', 'ub1000', parent=obj_det, icon='bi-soundwave', order=4,
+            description=(
+                'Ultrasonic sensor system. '
+                'Housing dimensions: M18 × 1 / L = 85mm. '
+                'Robust nickel-plated brass housing. '
+                'Used for object detection.'
+            ))
+
+        # ── L4: Cylindrical type variants ─────────────────────────────
+        self.cats['ifc'] = _cat(
+            'IFC', 'ifc', parent=cylindrical, order=1,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: M18 × L. '
+                'Flush mountable. '
+                'Detection of steel, stainless steel, brass, aluminium and copper.'
+            ))
+        self.cats['ig-igc'] = _cat(
+            'IG and IGC', 'ig-igc', parent=cylindrical, order=2,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: M18 × 1 / L. '
+                'Robust brass white bronze coated housing. '
+                'Flush mountable. '
+                'Detection of steel, stainless steel, brass, aluminium and copper.'
+            ))
+        self.cats['xs1n'] = _cat(
+            'XS1N', 'xs1n', parent=cylindrical, order=3,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: M18 × 1 / L. '
+                'Robust nickel-plated brass housing. '
+                'Flush mountable. SIL available.'
+            ))
+
+        # ── L4: Rectangular type variants ─────────────────────────────
+        self.cats['xs7'] = _cat(
+            'XS7', 'xs7', parent=rectangular, order=1,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: 26×26×13mm (L×W×H). '
+                'Robust PBT housing. Flush mountable. Detection of Fe-Metal.'
+            ))
+        self.cats['il'] = _cat(
+            'IL', 'il', parent=rectangular, order=2,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: 44×8×8mm (L×W×H). '
+                'Robust brass white bronze coated housing. Flush mountable. Detection of Fe-Metal.'
+            ))
+
+        # ── L4: Pressure-Resistant type variants ──────────────────────
+        self.cats['kjd'] = _cat(
+            'KJD', 'kjd', parent=pressure_resistant, order=1,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: M12 × 1 / L = 64mm. '
+                'Flush mountable. Pressure-resistant up to 500 bar. Precise detection of Fe-Metal.'
+            ))
+        self.cats['bhs'] = _cat(
+            'BHS', 'bhs', parent=pressure_resistant, order=2,
+            description=(
+                'Inductive sensor system. '
+                'Housing dimensions: M12 × 1 / L = 64mm. '
+                'Flush mountable. Pressure-resistant up to 500 bar. Precise detection of Fe-Metal.'
+            ))
+
+        self.cats['cylindrical-design'] = cylindrical
+        self.cats['rectangular-design'] = rectangular
+        self.cats['pressure-resistant-design'] = pressure_resistant
+        # Remove obsolete intermediate categories from any previous run
+        Category.objects.filter(slug__in=['inductive-sensors', 'ultrasonic-sensors']).delete()
+
+        # ── L3/L4/L5: Angle Measurement ───────────────────────────────
+        rotary_encoder = _cat('Rotary Encoder', 'rotary-encoder',
+                              parent=angle, icon='bi-arrow-clockwise', order=1)
+        _cat('Inclination Encoder', 'inclination-encoder',
+             parent=angle, icon='bi-bar-chart-line', order=2)
+        _cat('Tilt Switch', 'tilt-switch',
+             parent=angle, icon='bi-phone-landscape', order=3)
+
+        single_turn = _cat('Single Turn', 'single-turn',
+                           parent=rotary_encoder, icon='bi-arrow-repeat', order=1)
+        multi_turn = _cat('Multi Turn', 'multi-turn',
+                          parent=rotary_encoder, icon='bi-arrow-counterclockwise', order=2)
+
+        self.cats['tbn25'] = _cat(
+            'TBN25', 'tbn25', parent=single_turn, order=1,
+            description=(
+                'Magnetic sensor system. Flange diameter: 25mm, Palfinger-specific. '
+                'Robust stainless-steel housing. Used for boom angle measurement. SIL available.'
+            ))
+        self.cats['tbn58'] = _cat(
+            'TBN58', 'tbn58', parent=single_turn, order=2,
+            description=(
+                'Magnetic sensor system. Flange diameter: 58mm, Synchro flange. '
+                'Robust aluminium housing. Used for slewing angle measurement. SIL available.'
+            ))
+        self.cats['mh-ii-gs60'] = _cat(
+            'MH-II-GS60', 'mh-ii-gs60', parent=multi_turn, order=1,
+            description=(
+                'Magnetic sensor system, backlash-free gearbox. '
+                'Flange diameter: 58mm, synchro flange. '
+                'Robust anodized aluminium housing. '
+                'Used for extension and rope length measurement. SIL available.'
+            ))
+
+        # ── Leaf / reference categories ───────────────────────────────
         self.cats['tank-sensor'] = tank
         self.cats['object-detection'] = obj_det
         self.cats['angle-measurement'] = angle
@@ -103,14 +311,17 @@ class Command(BaseCommand):
     #  Components                                                          #
     # ------------------------------------------------------------------ #
     def _load_components(self):
-        # Remove old placeholder rope encoders that are now superseded
-        Component.objects.filter(part_number__in=['EEA11234', 'EEA11235']).delete()
+        # Remove outdated / placeholder components
+        Component.objects.filter(part_number__in=[
+            'EEA11234', 'EEA11235', 'EEA15201', 'EEA13002',
+            'EEA14100', 'EEA14101',  # replaced by structured TBN25/TBN58/MH-II-GS60 data
+        ]).delete()
 
         rope_data = [
-            # ── SL00/GS80ii ────────────────────────────────────────────
-            ('sl00-gs80ii', 'EEA12091', 'CO-Safety', '1mm', '0.2m, M12 Plug', '0x21, 3500mm'),
-            ('sl00-gs80ii', 'EEA10033', 'CO-Safety', '1mm', '5m, open end',   '3500mm'),
-            ('sl00-gs80ii', 'EEA10029', '4...20mA',  '14 Bit/360°', '5m, open end', '3500mm'),
+            # ── SL00/GS80 ──────────────────────────────────────────────
+            ('sl00-gs80', 'EEA12091', 'CO-Safety', '1mm', '0.2m, M12 Plug', '0x21, 3500mm'),
+            ('sl00-gs80', 'EEA10033', 'CO-Safety', '1mm', '5m, open end',   '3500mm'),
+            ('sl00-gs80', 'EEA10029', '4...20mA',  '14 Bit/360°', '5m, open end', '3500mm'),
 
             # ── SL00/GS130 ─────────────────────────────────────────────
             ('sl00-gs130', 'EEA12092', 'CO-Safety', '1mm', '0.2m, M12 Plug', '0x21, 4800mm'),
@@ -138,22 +349,68 @@ class Command(BaseCommand):
             ('sl30-gs130', 'EEA15328', 'CO-Safety', '1mm', '0.2m, M12 Plug', '0x21, 21300mm'),
         ]
 
+        _rope_overview_specs = {
+            'sl00-gs80': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '16:1 backlash-free', ''),
+                ('Housing', '□80mm, compact plastic', ''),
+                ('Encoder', 'MH-II-GS60', ''),
+                ('Application', 'Outrigger length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'sl00-gs130': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '16:1 backlash-free', ''),
+                ('Housing', '□130mm, compact plastic', ''),
+                ('Encoder', 'MH-II-GS60', ''),
+                ('Application', 'Outrigger length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'sl00-gs160': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '32:1 backlash-free', ''),
+                ('Drum Diameter', '160', 'mm'),
+                ('Encoder', 'MH-II-GS60', ''),
+                ('Application', 'Extension length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'sl00-gs210': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '32:1 backlash-free', ''),
+                ('Drum Diameter', '206', 'mm'),
+                ('Encoder', 'MH-II-GS60', ''),
+                ('Application', 'Extension length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'sl30-gs86': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '64:1 backlash-free', ''),
+                ('Encoder', 'MH-II-GS60 (high accuracy)', ''),
+                ('Application', 'Extension length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'sl30-gs130': [
+                ('Sensor Type', 'Magnetic sensor system', ''),
+                ('Gearbox', '64:1 backlash-free', ''),
+                ('Encoder', 'MH-II-GS60 (high accuracy)', ''),
+                ('Application', 'Extension length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+        }
+
         for cat_slug, part_number, interface, resolution, connection, additional in rope_data:
             cable_length, connector_type = _parse_connection(connection)
             node_address, max_range = _parse_additional(additional, interface)
             category = self.cats[cat_slug]
-            parent_type = category.name  # e.g. SL00/GS80ii
+            parent_type = category.name
 
             comp, created = Component.objects.update_or_create(
                 part_number=part_number,
                 defaults={
                     'name': 'Linear Encoder – Rope',
                     'category': category,
-                    'description': (
-                        f'Rope-pull linear position encoder, type {parent_type}. '
-                        f'Interface: {interface}. '
-                        f'For Palfinger crane boom length measurement.'
-                    ),
+                    'description': '',
+                    'manufacturer': 'FSG',
                     'interface': interface,
                     'resolution': resolution,
                     'connector_type': connector_type,
@@ -166,16 +423,485 @@ class Command(BaseCommand):
                     'housing_material': 'Stainless Steel',
                 },
             )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_rope_overview_specs[cat_slug]):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
             action = 'Created' if created else 'Updated'
             self.stdout.write(f'  {action}: {part_number} [{parent_type}] {interface}')
 
         # ── Other components ──────────────────────────────────────────
+        _cyl_common = {
+            'name': 'Linear Encoder – Cylinder',
+            'manufacturer': 'Hydac',
+            'housing_material': 'Stainless Steel',
+            'voltage': '10–30 V DC',
+            'protection_degree': 'IP67',
+        }
+        cylinder_components = [
+            # ── HLT1100 Ø56mm × L=40mm — Outrigger length ────────────────────
+            {
+                'part_number': 'EEA12093',
+                'category': self.cats['hlt1100-40mm'],
+                'interface': 'CO-Safety', 'resolution': '1mm',
+                'connector_type': 'M12 Plug', 'cable_length': '0.2m',
+                'node_address': '0x21', 'max_range': '1435mm',
+                'housing_dimensions': 'Ø56mm × L = 40mm',
+            },
+            {
+                'part_number': 'EEA10035',
+                'category': self.cats['hlt1100-40mm'],
+                'interface': '4...20mA', 'resolution': '0.5% FS',
+                'connector_type': 'Open end', 'cable_length': '5m',
+                'max_range': '1435mm', 'housing_dimensions': 'Ø56mm × L = 40mm',
+            },
+            # ── HLT1100 Ø56mm × L=63mm — Slewing angle ───────────────────────
+            {
+                'part_number': 'EEA11803',
+                'category': self.cats['hlt1100-63mm'],
+                'interface': 'CO-Safety', 'resolution': '0.1mm',
+                'connector_type': 'M12 Plug', 'cable_length': '0.2m',
+                'node_address': '0x11', 'max_range': '631mm',
+                'housing_dimensions': 'Ø56mm × L = 63mm',
+            },
+            {
+                'part_number': 'EEA14711',
+                'category': self.cats['hlt1100-63mm'],
+                'interface': 'CO-Safety', 'resolution': '0.05mm',
+                'connector_type': 'M12 Plug', 'cable_length': '0.2m',
+                'node_address': '0x05', 'max_range': '631mm',
+                'housing_dimensions': 'Ø56mm × L = 63mm',
+            },
+            # ── HLT1100 Ø48mm × L=21mm — Full cylinder, boom angle ───────────
+            {
+                'part_number': 'YE81750',
+                'category': self.cats['hlt1100-21mm'],
+                'interface': 'CO-Safety', 'resolution': '0.05mm',
+                'connector_type': 'M12 Plug',
+                'node_address': '0x09', 'max_range': '975mm',
+                'housing_dimensions': 'Ø48mm × L = 21mm',
+            },
+        ]
+
+        _cyl_overview_specs = {
+            'hlt1100-40mm': [
+                ('Sensor Type', 'HLT1100 Magnetostriction sensor', ''),
+                ('Application', 'Outrigger length measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'hlt1100-63mm': [
+                ('Sensor Type', 'HLT1100 Magnetostriction sensor', ''),
+                ('Application', 'Slewing angle measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+            'hlt1100-21mm': [
+                ('Sensor Type', 'HLT1100 Magnetostriction sensor', ''),
+                ('Integration', 'Full cylinder integration', ''),
+                ('Application', 'Boom angle measurement', ''),
+                ('SIL', 'Available', ''),
+            ],
+        }
+
+        for data in cylinder_components:
+            cat = data['category']
+            defaults = {**_cyl_common, **data, 'description': ''}
+            comp, created = Component.objects.update_or_create(
+                part_number=defaults.pop('part_number'),
+                defaults=defaults,
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_cyl_overview_specs[cat.slug]):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {comp.part_number} – {comp.name}')
+
+        _tank_overview = [
+            ('Sensor Type', 'ITS-65 Capacitive sensor system', ''),
+            ('Flange Diameter', '65', 'mm'),
+            ('Application', 'Detects filling level and medium temperature in hydraulic tanks', ''),
+        ]
+        tank_components = [
+            # ── ITS-65 Capacitive sensor system ──────────────────────────────
+            {
+                'part_number': 'EEA6328A',
+                'specs': _tank_overview + [('Level Range', '20–500', 'mm'), ('Sensor Length', '510', 'mm')],
+                'max_range': '500mm', 'cable_length': '3m', 'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø65mm flange × L = 510mm',
+            },
+            {
+                'part_number': 'EEA6329A',
+                'specs': _tank_overview + [('Level Range', '20–730', 'mm'), ('Sensor Length', '740', 'mm')],
+                'max_range': '730mm', 'cable_length': '3m', 'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø65mm flange × L = 740mm',
+            },
+            {
+                'part_number': 'EEA6330A',
+                'specs': _tank_overview + [('Level Range', '20–950', 'mm'), ('Sensor Length', '960', 'mm')],
+                'max_range': '950mm', 'cable_length': '3m', 'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø65mm flange × L = 960mm',
+            },
+            {
+                'part_number': 'EEA6331A',
+                'specs': _tank_overview + [('Level Range', '20–1045', 'mm'), ('Sensor Length', '1055', 'mm')],
+                'max_range': '1045mm', 'cable_length': '3m', 'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø65mm flange × L = 1055mm',
+            },
+            {
+                'part_number': 'EEA12592',
+                'specs': _tank_overview + [('Level Range', '20–740', 'mm'), ('Sensor Length', '750', 'mm')],
+                'max_range': '740mm', 'cable_length': '5m', 'connector_type': 'Open end',
+                'housing_dimensions': 'Ø65mm flange × L = 750mm',
+            },
+            {
+                'part_number': 'EEA10031A',
+                'specs': _tank_overview + [('Level Range', '140–1045', 'mm'), ('Sensor Length', '1055', 'mm')],
+                'max_range': '1045mm', 'cable_length': '3m', 'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø65mm flange × L = 1055mm',
+            },
+        ]
+
+        _tank_common = {
+            'name': 'Tank Sensor – ITS-65',
+            'category': self.cats['its-65'],
+            'description': '',
+            'manufacturer': 'BEDIA Motorentechnik',
+            'interface': '2 × 4...20mA',
+            'temperature_range': '-40 to +100 °C',
+            'housing_material': 'Aluminium',
+            'protection_degree': 'IP67',
+            'voltage': '10–30 V DC',
+        }
+
+        for data in tank_components:
+            specs = data.pop('specs')
+            part_number = data.pop('part_number')
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={**_tank_common, **data},
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {comp.part_number} – {comp.name}')
+
+        # ── Inductive sensors (Cylindrical Design) ───────────────────
+        _ind_overview = {
+            'IFC': [
+                ('Sensor Type', 'IFC Inductive sensor system', ''),
+                ('Housing', 'M18 × L, brass (white bronze coated), flush mountable', ''),
+                ('Application', 'Detection of steel, stainless steel, brass, aluminium and copper', ''),
+            ],
+            'IG/IGC': [
+                ('Sensor Type', 'IG / IGC Inductive sensor system', ''),
+                ('Housing', 'M18 × 1 / L, robust brass white bronze coated, flush mountable', ''),
+                ('Application', 'Detection of steel, stainless steel, brass, aluminium and copper', ''),
+            ],
+            'XS1N': [
+                ('Sensor Type', 'XS1N Inductive sensor system', ''),
+                ('Housing', 'M18 × 1 / L, nickel-plated brass, flush mountable', ''),
+                ('SIL', 'Available', ''),
+            ],
+        }
+        _housing_material = {
+            'IFC':    'Brass (white bronze coated)',
+            'IG/IGC': 'Brass (white bronze coated)',
+            'XS1N':   'Nickel-plated brass',
+        }
+        inductive_data = [
+            # sensor_type, part_number,  interface,    Sa,    length mm
+            ('IFC',    'EEA3104',  'NC (PNP)',   '5.7', '50'),
+            ('IFC',    'EEA4020',  'NO (PNP)',   '5.7', '50'),
+            ('IG/IGC', 'EEA2411',  'NO or NC',   '6.5', '70'),
+            ('IG/IGC', 'EEA3320',  'NC (PNP)',   '6.5', '46'),
+            ('IG/IGC', 'EEA2813',  'NO (PNP)',   '6.5', '46'),
+            ('XS1N',   'EEA12214', 'NO and NC',  '4',   '51'),
+        ]
+
+        _ind_cat = {
+            'IFC':    self.cats['ifc'],
+            'IG/IGC': self.cats['ig-igc'],
+            'XS1N':   self.cats['xs1n'],
+        }
+        _ind_manufacturer = {
+            'IFC':    'IFM',
+            'IG/IGC': 'IFM',
+            'XS1N':   'Telemecanique Sensors',
+        }
+
+        for sensor_type, part_number, interface, sa, length in inductive_data:
+            category = _ind_cat[sensor_type]
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': f'{sensor_type} Inductive Sensor',
+                    'category': category,
+                    'description': '',
+                    'manufacturer': _ind_manufacturer[sensor_type],
+                    'interface': interface,
+                    'resolution': f'{sa}mm',
+                    'connector_type': 'M12 Plug',
+                    'housing_dimensions': f'M18 × L = {length}mm',
+                    'housing_material': _housing_material[sensor_type],
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = _ind_overview[sensor_type] + [
+                ('Sensing Distance (Sa)', sa, 'mm'),
+                ('Sensor Length', length, 'mm'),
+            ]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – {sensor_type} Inductive Sensor [Cylindrical] {interface}')
+
+        # ── Rectangular Design sensors ────────────────────────────────
+        _rect_overview = {
+            'XS7': [
+                ('Sensor Type', 'XS7 Inductive sensor system', ''),
+                ('Housing', '26×26×13mm (L×W×H), PBT, flush mountable', ''),
+                ('Detection', 'Fe-Metal', ''),
+                ('Sensing Distance (Sa)', '8.1', 'mm'),
+            ],
+            'IL': [
+                ('Sensor Type', 'IL Inductive sensor system', ''),
+                ('Housing', '44×8×8mm (L×W×H), brass white bronze coated, flush mountable', ''),
+                ('Detection', 'Fe-Metal', ''),
+                ('Sensing Distance (Sa)', '1.62', 'mm'),
+            ],
+        }
+        _rect_housing = {
+            'XS7': 'PBT',
+            'IL':  'Brass (white bronze coated)',
+        }
+        _rect_sa   = {'XS7': '8.1mm',          'IL': '1.62mm'}
+        _rect_dims = {'XS7': '26×26×13mm (L×W×H)', 'IL': '44×8×8mm (L×W×H)'}
+        # sensor_type, part_number, interface, cable/connection string
+        rect_data = [
+            ('XS7', 'EEA10020', 'NC (PNP)', '4m, open end'),
+            ('XS7', 'EEA10193', 'NO (PNP)', '3m, open end'),
+            ('XS7', 'EEA11573', 'NC (PNP)', '0.2m, M12 Plug'),
+            ('XS7', 'EEA11513', 'NO (PNP)', '0.2m, M12 Plug'),
+            ('IL',  'EEA6379',  'NO (PNP)', '2m, open end'),
+        ]
+
+        _rect_manufacturer = {
+            'XS7': 'Telemecanique Sensors',
+            'IL':  'IFM',
+        }
+
+        for sensor_type, part_number, interface, connection in rect_data:
+            cable_length, connector_type = _parse_connection(connection)
+            category = self.cats[sensor_type.lower()]
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': f'{sensor_type} Inductive Sensor',
+                    'category': category,
+                    'description': '',
+                    'manufacturer': _rect_manufacturer[sensor_type],
+                    'interface': interface,
+                    'resolution': _rect_sa[sensor_type],
+                    'cable_length': cable_length,
+                    'connector_type': connector_type,
+                    'housing_dimensions': _rect_dims[sensor_type],
+                    'housing_material': _rect_housing[sensor_type],
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = _rect_overview[sensor_type] + [('Connection', connection, '')]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – {sensor_type} Inductive Sensor [Rectangular] {interface}')
+
+        # ── Pressure-Resistant Design sensors ────────────────────────
+        _pr_base_specs = [
+            ('Sensor Type', 'Inductive sensor system', ''),
+            ('Housing', 'M12 × 1 / L = 64mm, flush mountable', ''),
+            ('Pressure Resistance', '500', 'bar'),
+            ('Detection', 'Fe-Metal', ''),
+            ('Sensing Distance (Sa)', '2.0', 'mm'),
+        ]
+        # sensor_type, part_number, cable_length, additional_info
+        pressure_resistant_data = [
+            ('KJD', 'EEA20037', '0.19m', 'with fixed stop'),
+            ('KJD', 'EEA20038', '0.19m', 'without fixed stop'),
+            ('BHS', 'EEA6089',  '0.2m',  'with fixed stop'),
+            ('BHS', 'EEA11606', '0.2m',  'without fixed stop'),
+        ]
+
+        _pr_manufacturer = {
+            'KJD': 'Pulsotronic',
+            'BHS': 'BALLUFF',
+        }
+
+        for sensor_type, part_number, cable_length, additional_info in pressure_resistant_data:
+            category = self.cats[sensor_type.lower()]
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': f'{sensor_type} Inductive Sensor – Pressure-Resistant',
+                    'category': category,
+                    'description': '',
+                    'manufacturer': _pr_manufacturer[sensor_type],
+                    'interface': 'NO (PNP)',
+                    'resolution': '2.0mm',
+                    'connector_type': 'M12 Plug',
+                    'cable_length': cable_length,
+                    'housing_dimensions': 'M12 × 1 / L = 64mm',
+                    'housing_material': 'Steel',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = _pr_base_specs + [
+                ('Sensor Series', sensor_type, ''),
+                ('Additional Info', additional_info, ''),
+            ]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – {sensor_type} Pressure-Resistant [{additional_info}]')
+
+        # ── Ultrasonic sensors (UB1000) ───────────────────────────────
+        comp, created = Component.objects.update_or_create(
+            part_number='EEA6396',
+            defaults={
+                'name': 'Ultrasonic Sensor – UB1000',
+                'category': self.cats['ub1000'],
+                'description': '',
+                'manufacturer': 'Pepperl+Fuchs',
+                'interface': 'Switching (PNP)',
+                'max_range': '1000mm',
+                'voltage': '10–30 V DC',
+                'connector_type': 'M12 Plug',
+                'housing_dimensions': 'M18 × 1 / L = 85mm',
+                'housing_material': 'Nickel-plated brass',
+                'protection_degree': 'IP67',
+            },
+        )
+        comp.specifications.all().delete()
+        for order, (key, value, unit) in enumerate([
+            ('Sensor Type', 'UB1000 Ultrasonic sensor system', ''),
+            ('Principle', 'Runtime measurement of high-frequency sound pulses', ''),
+            ('Housing', 'M18 × 1 / L = 85mm, robust nickel-plated brass', ''),
+            ('Application', 'Object detection', ''),
+            ('Detection Range', '70–1000', 'mm'),
+            ('Supply Voltage', '10...30', 'V DC'),
+        ]):
+            Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+        action = 'Created' if created else 'Updated'
+        self.stdout.write(f'  {action}: EEA6396 – Ultrasonic Sensor UB1000')
+
+        # ── Single Turn Rotary Encoders (TWK) ─────────────────────────
+        _tbn25_overview = [
+            ('Sensor Type', 'Magnetic sensor system', ''),
+            ('Flange Diameter', '25', 'mm'),
+            ('Housing', 'Stainless steel, Palfinger-specific', ''),
+            ('Application', 'Boom angle measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        _tbn58_overview = [
+            ('Sensor Type', 'Magnetic sensor system', ''),
+            ('Flange Diameter', '58', 'mm'),
+            ('Housing', 'Aluminium, synchro flange', ''),
+            ('Application', 'Slewing angle measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        # (cat_key, part_number, interface, resolution, cable_length, connector_type, node_address, v_signal)
+        single_turn_data = [
+            # TBN25
+            ('tbn25', 'EEA11087',  'CO-Safety', '12 Bit/360°', '5m',   'Open end', '',     False),
+            ('tbn25', 'EEA14709',  'CO-Safety', '14 Bit/360°', '1.1m', 'M12 Plug', '0x05', True),
+            ('tbn25', 'YE81753',   'CO-Safety', '14 Bit/360°', '1.1m', 'M12 Plug', '0x09', True),
+            ('tbn25', 'EEA9819A',  '4...20mA',  '12 Bit/360°', '5m',   'Open end', '',     False),
+            # TBN58
+            ('tbn58', 'EEA12097B', 'CO-Safety', '12 Bit/360°', '1.5m', 'M12 Plug', '0x11', False),
+            ('tbn58', 'EEA11086A', 'CO-Safety', '12 Bit/360°', '5m',   'Open end', '',     False),
+            ('tbn58', 'EEA11086',  'CO-Safety', '12 Bit/360°', '4m',   'Open end', '',     False),
+            ('tbn58', 'EEA14710',  'CO-Safety', '14 Bit/360°', '1.5m', 'M12 Plug', '0x05', True),
+            ('tbn58', 'EEA18563',  'CO-Safety', '14 Bit/360°', '1.5m', 'M12 Plug', '0x11', False),
+        ]
+        _st_overview = {'tbn25': _tbn25_overview, 'tbn58': _tbn58_overview}
+        _st_housing = {'tbn25': 'Stainless Steel', 'tbn58': 'Aluminium'}
+
+        for cat_key, part_number, interface, resolution, cable_length, connector_type, node_address, v_signal in single_turn_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': f'Rotary Encoder – Single Turn',
+                    'category': self.cats[cat_key],
+                    'description': '',
+                    'manufacturer': 'TWK',
+                    'interface': interface,
+                    'resolution': resolution,
+                    'cable_length': cable_length,
+                    'connector_type': connector_type,
+                    'node_address': node_address,
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                    'housing_material': _st_housing[cat_key],
+                },
+            )
+            comp.specifications.all().delete()
+            specs = list(_st_overview[cat_key])
+            if v_signal:
+                specs.append(('Output', 'CO-Safety + velocity signal', ''))
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – {cat_key.upper()} Single Turn {interface}')
+
+        # ── Multi Turn Rotary Encoders (FSG) ──────────────────────────
+        _mhii_overview = [
+            ('Sensor Type', 'Magnetic sensor system', ''),
+            ('Gearbox', 'Backlash-free', ''),
+            ('Flange Diameter', '58', 'mm'),
+            ('Housing', 'Anodized aluminium, synchro flange', ''),
+            ('Application', 'Extension and rope length measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        # (part_number, cable_length, connector_type, node_address, gear_ratio)
+        multi_turn_data = [
+            ('YE81715',  '0.2m', 'M12 Plug', '0x0B', '32:1'),
+            ('EEA16790', '0.5m', 'M12 Plug', '0x21', '64:1'),
+        ]
+        for part_number, cable_length, connector_type, node_address, gear_ratio in multi_turn_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Rotary Encoder – Multi Turn',
+                    'category': self.cats['mh-ii-gs60'],
+                    'description': '',
+                    'manufacturer': 'FSG',
+                    'interface': 'CO-Safety',
+                    'resolution': '14 Bit/360°',
+                    'cable_length': cable_length,
+                    'connector_type': connector_type,
+                    'node_address': node_address,
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                    'housing_material': 'Aluminium',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = list(_mhii_overview) + [('Gear Ratio', gear_ratio, '')]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – MH-II-GS60 Multi Turn {gear_ratio}')
+
         other_components = [
             {
                 'part_number': 'EEA12875',
                 'name': 'Tower Light',
                 'category': self.cats['optical'],
-                'description': 'Compact LED tower light for crane status indication. Robust ABS housing with polycarbonate light segments.',
+                'description': '',
                 'voltage': '12–30 V DC',
                 'connector_type': 'M12 Plug',
                 'housing_material': 'ABS',
@@ -185,6 +911,8 @@ class Command(BaseCommand):
                 'temperature_range': '-25 °C to +70 °C',
                 'pin_configuration': 'Pin 1: Red | Pin 2: Yellow and Green',
                 'specifications': [
+                    ('Sensor Type', 'LED Tower Light', ''),
+                    ('Application', 'Crane status indication', ''),
                     ('Light source', 'LED', ''),
                     ('Light segment material', 'Polycarbonate', ''),
                     ('Number of segments', '3', ''),
@@ -194,8 +922,8 @@ class Command(BaseCommand):
             {
                 'part_number': 'EEA13001',
                 'name': 'Ultrasonic Sensor',
-                'category': self.cats['object-detection'],
-                'description': 'Ultrasonic proximity sensor for object detection in crane and industrial applications.',
+                'category': self.cats['ub1000'],
+                'description': '',
                 'voltage': '15–30 V DC',
                 'current': '≤ 60 mA',
                 'connector_type': 'M12 (4-pin)',
@@ -204,6 +932,8 @@ class Command(BaseCommand):
                 'protection_degree': 'IP67',
                 'temperature_range': '-25 °C to +70 °C',
                 'specifications': [
+                    ('Sensor Type', 'Ultrasonic proximity sensor', ''),
+                    ('Application', 'Object detection in crane and industrial applications', ''),
                     ('Detection range', '0.2–4', 'm'),
                     ('Beam angle', '10', '°'),
                     ('Output', 'NPN/PNP switching', ''),
@@ -211,66 +941,10 @@ class Command(BaseCommand):
                 ],
             },
             {
-                'part_number': 'EEA13002',
-                'name': 'Inductive Sensor',
-                'category': self.cats['object-detection'],
-                'description': 'Flush-mountable inductive proximity sensor for metal object detection.',
-                'voltage': '10–30 V DC',
-                'current': '≤ 10 mA',
-                'connector_type': 'M8 (3-pin)',
-                'housing_material': 'Stainless Steel',
-                'housing_dimensions': 'Ø8 × 50 mm',
-                'protection_degree': 'IP68',
-                'temperature_range': '-25 °C to +85 °C',
-                'specifications': [
-                    ('Sensing distance', '2', 'mm'),
-                    ('Output', 'PNP NO', ''),
-                    ('Switching frequency', '500', 'Hz'),
-                ],
-            },
-            {
-                'part_number': 'EEA14100',
-                'name': 'Rotary Encoder – Single Turn',
-                'category': self.cats['angle-measurement'],
-                'description': 'Absolute single-turn rotary encoder for angle measurement on crane slewing rings.',
-                'voltage': '10–30 V DC',
-                'connector_type': 'M12 (8-pin)',
-                'housing_material': 'Aluminium',
-                'housing_dimensions': 'Ø58 × 46 mm',
-                'protection_degree': 'IP67',
-                'temperature_range': '-40 °C to +85 °C',
-                'interface': 'SSI / CANopen',
-                'resolution': '13 bit',
-                'specifications': [
-                    ('Steps per revolution', '8192', ''),
-                    ('Max shaft speed', '6000', 'rpm'),
-                    ('Shaft diameter', '10', 'mm'),
-                ],
-            },
-            {
-                'part_number': 'EEA14101',
-                'name': 'Rotary Encoder – Multi Turn',
-                'category': self.cats['angle-measurement'],
-                'description': 'Absolute multi-turn rotary encoder with gear-based revolution counting, no battery required.',
-                'voltage': '10–30 V DC',
-                'connector_type': 'M12 (8-pin)',
-                'housing_material': 'Aluminium',
-                'housing_dimensions': 'Ø58 × 60 mm',
-                'protection_degree': 'IP67',
-                'temperature_range': '-40 °C to +85 °C',
-                'interface': 'SSI / CANopen',
-                'resolution': '25 bit total',
-                'specifications': [
-                    ('Single turn resolution', '13', 'bit'),
-                    ('Multi turn revolutions', '4096', ''),
-                    ('Shock resistance', '300', 'g'),
-                ],
-            },
-            {
                 'part_number': 'EEA15200',
                 'name': 'Pressure Transmitter',
                 'category': self.cats['pressure-measurement'],
-                'description': 'Ceramic capacitive pressure transmitter for hydraulic circuit monitoring.',
+                'description': '',
                 'voltage': '10–30 V DC',
                 'current': '4–20 mA (2-wire)',
                 'connector_type': 'DIN 43650 / M12',
@@ -280,6 +954,8 @@ class Command(BaseCommand):
                 'temperature_range': '-40 °C to +125 °C',
                 'interface': '4...20mA',
                 'specifications': [
+                    ('Sensor Type', 'Ceramic capacitive pressure transmitter', ''),
+                    ('Application', 'Hydraulic circuit monitoring', ''),
                     ('Pressure range', '0–400', 'bar'),
                     ('Accuracy', '±0.5 %', 'FS'),
                     ('Overload pressure', '600', 'bar'),
@@ -287,30 +963,10 @@ class Command(BaseCommand):
                 ],
             },
             {
-                'part_number': 'EEA15201',
-                'name': 'Tank Sensor',
-                'category': self.cats['tank-sensor'],
-                'description': 'Hydraulic oil level sensor for monitoring tank fill level in Palfinger crane hydraulic systems.',
-                'voltage': '10–36 V DC',
-                'connector_type': 'M12 (4-pin)',
-                'housing_material': 'Stainless Steel',
-                'housing_dimensions': 'Ø22 × 250 mm',
-                'protection_degree': 'IP67',
-                'temperature_range': '-20 °C to +80 °C',
-                'interface': '4...20mA',
-                'resolution': '2mm',
-                'max_range': '500mm',
-                'specifications': [
-                    ('Measurement range', '0–500', 'mm'),
-                    ('Accuracy', '±2', 'mm'),
-                    ('Media compatibility', 'Hydraulic oil', ''),
-                ],
-            },
-            {
                 'part_number': 'EEA12876',
                 'name': 'Buzzer',
                 'category': self.cats['acoustical'],
-                'description': 'Compact piezoelectric buzzer for alarm and warning signals on crane control panels.',
+                'description': '',
                 'voltage': '12–24 V DC',
                 'connector_type': 'Flying leads',
                 'housing_material': 'ABS',
@@ -318,6 +974,8 @@ class Command(BaseCommand):
                 'protection_degree': 'IP55',
                 'temperature_range': '-20 °C to +60 °C',
                 'specifications': [
+                    ('Sensor Type', 'Piezoelectric buzzer', ''),
+                    ('Application', 'Alarm and warning signals on crane control panels', ''),
                     ('Sound pressure level', '85', 'dB(A) at 1m'),
                     ('Frequency', '2300', 'Hz'),
                     ('Current consumption', '< 30', 'mA'),
@@ -327,7 +985,7 @@ class Command(BaseCommand):
                 'part_number': 'EEA12877',
                 'name': 'Signal Lamp',
                 'category': self.cats['optical'],
-                'description': 'LED signal lamp for crane status and warning indication, panel-mount design.',
+                'description': '',
                 'voltage': '12–30 V DC',
                 'connector_type': 'Screw terminals',
                 'housing_material': 'Polycarbonate',
@@ -336,6 +994,8 @@ class Command(BaseCommand):
                 'protection_degree': 'IP67',
                 'temperature_range': '-25 °C to +70 °C',
                 'specifications': [
+                    ('Sensor Type', 'LED signal lamp (panel-mount)', ''),
+                    ('Application', 'Crane status and warning indication', ''),
                     ('Light source', 'LED', ''),
                     ('Luminous flux', '50', 'lm'),
                     ('Service life', '50000', 'h'),
@@ -357,3 +1017,4 @@ class Command(BaseCommand):
                     component=comp, key=key, value=value, unit=unit, order=order
                 )
             self.stdout.write(f'  {action}: {comp.part_number} – {comp.name}')
+

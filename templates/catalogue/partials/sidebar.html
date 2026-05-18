@@ -4,6 +4,8 @@
 .sidebar-l2:hover, .sidebar-l2.active { background: #ffe5e5; color: #c0000a; }
 .sidebar-l3 { font-size: 0.78rem; padding: 2px 8px 2px 32px; border-radius: 4px; display: block; color: #666; text-decoration: none; }
 .sidebar-l3:hover, .sidebar-l3.active { background: #fff0f0; color: #c0000a; }
+.sidebar-l4 { font-size: 0.74rem; padding: 2px 8px 2px 44px; border-radius: 4px; display: block; color: #888; text-decoration: none; }
+.sidebar-l4:hover, .sidebar-l4.active { background: #fff8f8; color: #c0000a; }
 .sidebar-divider { border-top: 1px solid #eee; margin: 8px 0; }
 </style>
 
@@ -13,22 +15,32 @@
     <div class="d-flex align-items-center px-2 mt-3 mb-1">
         {% if root.icon %}<i class="bi {{ root.icon }} text-danger me-2" style="font-size:0.9rem;"></i>{% endif %}
         <a href="{% url 'catalogue:category' root.slug %}"
-           class="sidebar-l1 text-decoration-none {% if current_slug == root.slug %}text-danger{% else %}text-dark{% endif %}">
+           class="sidebar-l1 text-decoration-none {% if root.slug in active_slugs %}text-danger{% else %}text-dark{% endif %}">
             {{ root.name }}
         </a>
     </div>
 
     {% for child in root.children.all %}
     <a href="{% url 'catalogue:category' child.slug %}"
-       class="sidebar-l2 {% if current_slug == child.slug %}active{% endif %}">
+       class="sidebar-l2 {% if child.slug in active_slugs %}active{% endif %}">
         {{ child.name }}
     </a>
 
     {% for grandchild in child.children.all %}
     <a href="{% url 'catalogue:category' grandchild.slug %}"
-       class="sidebar-l3 {% if current_slug == grandchild.slug %}active{% endif %}">
+       class="sidebar-l3 {% if grandchild.slug in active_slugs %}active{% endif %}">
         <i class="bi bi-chevron-right me-1" style="font-size:0.6rem;opacity:0.5;"></i>{{ grandchild.name }}
     </a>
+
+    {% if grandchild.slug in active_slugs %}
+    {% for ggchild in grandchild.children.all %}
+    <a href="{% url 'catalogue:category' ggchild.slug %}"
+       class="sidebar-l4 {% if ggchild.slug in active_slugs %}active{% endif %}">
+        <i class="bi bi-dash me-1" style="font-size:0.6rem;opacity:0.3;"></i>{{ ggchild.name }}
+    </a>
+    {% endfor %}
+    {% endif %}
+
     {% endfor %}
 
     {% endfor %}

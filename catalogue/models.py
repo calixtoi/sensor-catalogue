@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
@@ -54,6 +55,7 @@ class Component(models.Model):
         related_name='components',
     )
     description = models.TextField(blank=True)
+    manufacturer = models.CharField(max_length=200, blank=True)
     image = models.ImageField(upload_to='components/', null=True, blank=True)
 
     # Electrical
@@ -85,6 +87,7 @@ class Component(models.Model):
 
     # Meta
     datasheet_url = models.URLField(blank=True)
+    info_url = models.URLField(blank=True, help_text='Manufacturer product page or documentation URL')
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -123,6 +126,78 @@ class Component(models.Model):
         return crumbs
 
 
+def _datasheet_upload_path(instance, filename):
+    part = instance.component.part_number if instance.component_id else 'unknown'
+    return f'datasheets/{part}/{filename}'
+
+
+class Datasheet(models.Model):
+    component = models.ForeignKey(
+        'Component',
+        on_delete=models.CASCADE,
+        related_name='datasheets',
+    )
+    version = models.CharField(
+        max_length=50, blank=True,
+        help_text='e.g. v1.2, Rev.A, 2024-01 — leave blank to auto-number',
+    )
+    file = models.FileField(upload_to=_datasheet_upload_path)
+    notes = models.TextField(blank=True, help_text='Change summary / release notes')
+    is_current = models.BooleanField(
+        default=True,
+        help_text='Mark as the active version shown on the component page',
+    )
+    parsed_at = models.DateTimeField(null=True, blank=True)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-uploaded_at']
+
+    def __str__(self):
+        version_str = self.version or f'#{self.pk}'
+        return f'{self.component.part_number} – Datasheet {version_str}'
+
+    @property
+    def filename(self):
+        import os
+        return os.path.basename(self.file.name) if self.file else ''
+
+    def sections_by_type(self):
+        """Returns an ordered dict: section_key → [DatasheetSection, ...]"""
+        result = {}
+        for s in self.sections.order_by('section', 'order'):
+            result.setdefault(s.section, []).append(s)
+        return result
+
+
+class DatasheetSection(models.Model):
+    SECTION_CHOICES = [
+        ('pin_assignment', 'Pin Assignment (Steckerbelegung)'),
+        ('electrical', 'Electrical Data'),
+        ('performance', 'Performance / Measurement'),
+        ('dimensions', 'Dimensions'),
+        ('environmental', 'Environmental'),
+        ('general', 'General'),
+        ('other', 'Other'),
+    ]
+
+    datasheet = models.ForeignKey(
+        Datasheet,
+        on_delete=models.CASCADE,
+        related_name='sections',
+    )
+    section = models.CharField(max_length=30, choices=SECTION_CHOICES, default='general')
+    key = models.CharField(max_length=300)
+    value = models.CharField(max_length=1000)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['section', 'order', 'key']
+
+    def __str__(self):
+        return f'[{self.get_section_display()}] {self.key}: {self.value}'
+
+
 class Specification(models.Model):
     component = models.ForeignKey(
         Component,
@@ -146,3 +221,15 @@ class Specification(models.Model):
         if self.unit:
             return f'{self.value} {self.unit}'
         return self.value
+
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    is_approved = models.BooleanField(
+        default=False,
+        help_text='Admin must approve before user can edit components.',
+    )
+
+    def __str__(self):
+        status = 'approved' if self.is_approved else 'pending'
+        return f'{self.user.username} ({status})'

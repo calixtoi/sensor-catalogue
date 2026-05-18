@@ -85,10 +85,10 @@
                     <th>Interface</th>
                     <th>Resolution</th>
                     <th>Connection</th>
-                    {% if first.node_address %}
+                    {% if has_node_address %}
                     <th>Node Address</th>
                     {% endif %}
-                    {% if first.max_range %}
+                    {% if has_max_range %}
                     <th>Max Range</th>
                     {% endif %}
                     <th></th>
@@ -114,14 +114,14 @@
                         {% if comp.cable_length %}<span class="text-muted">{{ comp.cable_length }}</span>{% endif %}
                         {% if comp.connector_type %} — {{ comp.connector_type }}{% endif %}
                     </td>
-                    {% if first.node_address %}
+                    {% if has_node_address %}
                     <td>
                         {% if comp.node_address %}
                         <code class="text-secondary">{{ comp.node_address }}</code>
                         {% else %}<span class="text-muted">—</span>{% endif %}
                     </td>
                     {% endif %}
-                    {% if first.max_range %}
+                    {% if has_max_range %}
                     <td class="text-muted small">{{ comp.max_range }}</td>
                     {% endif %}
                     <td class="text-end">
