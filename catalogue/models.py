@@ -39,6 +39,12 @@ class Category(models.Model):
     def is_root(self):
         return self.parent is None
 
+    def descendant_component_count(self):
+        count = self.components.filter(is_active=True).count()
+        for child in self.children.all():
+            count += child.descendant_component_count()
+        return count
+
     @property
     def full_path(self):
         if self.parent:

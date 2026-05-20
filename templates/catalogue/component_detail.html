@@ -134,11 +134,11 @@
         </div>
         {% endif %}
 
-        <!-- Sensor / Interface Data -->
+        <!-- Sensor / Interface / Measurement Data -->
         {% if component.interface or component.resolution or component.max_range or component.node_address %}
         <div class="card border-0 shadow-sm mb-3">
             <div class="card-header bg-white border-bottom fw-bold d-flex align-items-center gap-2">
-                <i class="bi bi-diagram-3-fill text-danger"></i> Sensor Interface
+                <i class="bi bi-diagram-3-fill text-danger"></i> Measurement &amp; Output
             </div>
             <div class="card-body p-0">
                 <table class="table table-sm spec-table mb-0">
@@ -158,10 +158,10 @@
                         </tr>
                         {% endif %}
                         {% if component.resolution %}
-                        <tr><td>Resolution</td><td>{{ component.resolution }}</td></tr>
+                        <tr><td>{{ measurement_label }}</td><td>{{ component.resolution }}</td></tr>
                         {% endif %}
                         {% if component.max_range %}
-                        <tr><td>Max Measurement Range</td><td>{{ component.max_range }}</td></tr>
+                        <tr><td>{{ range_label }}</td><td>{{ component.max_range }}</td></tr>
                         {% endif %}
                         {% if component.node_address %}
                         <tr><td>CANopen Node Address</td><td><code>{{ component.node_address }}</code></td></tr>
@@ -408,6 +408,13 @@
 
 </div>
 {% endif %}
+
+<!-- Terms Reference -->
+<div class="text-end mt-1 mb-3">
+    <a href="{% url 'catalogue:category' 'terms-abbreviations' %}" class="text-muted small text-decoration-none">
+        <i class="bi bi-book me-1"></i>Terms &amp; Abbreviations
+    </a>
+</div>
 
 <!-- Related Components -->
 {% if related_components %}

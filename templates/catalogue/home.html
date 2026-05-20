@@ -1,6 +1,27 @@
 {% extends 'catalogue/base.html' %}
 {% block title %}Palfinger Sensor Component Catalogue{% endblock %}
 
+{% block extra_head %}
+<style>
+.search-type-tabs .nav-link {
+    color: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.18);
+    font-size: 0.875rem;
+    padding: 0.4rem 1rem;
+}
+.search-type-tabs .nav-link:hover {
+    color: rgba(255,255,255,0.9);
+    border-color: rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.08);
+}
+.search-type-tabs .nav-link.active {
+    background: var(--palfinger-red);
+    border-color: var(--palfinger-red);
+    color: #fff;
+}
+</style>
+{% endblock %}
+
 {% block content %}
 <!-- Hero -->
 <div class="hero rounded-3 p-5 mb-4">
@@ -12,13 +33,66 @@
             <p class="lead text-white-50 mb-4">
                 Find technical specifications for all Palfinger crane sensors, signal devices, and components by part number.
             </p>
-            <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
-                <input class="form-control form-control-lg" type="search" name="q"
-                       placeholder="Enter part number, e.g. EEA12875…" style="max-width:400px;">
-                <button class="btn btn-danger btn-lg px-4" type="submit">
-                    <i class="bi bi-search me-2"></i>Search
-                </button>
-            </form>
+            <!-- Search type selector -->
+            <ul class="nav nav-pills gap-1 mb-3 search-type-tabs" id="searchTypeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-pn-btn"
+                            data-bs-toggle="pill" data-bs-target="#tab-pn" type="button" role="tab">
+                        <i class="bi bi-upc-scan me-1"></i>Part Number
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-mfr-btn"
+                            data-bs-toggle="pill" data-bs-target="#tab-mfr" type="button" role="tab">
+                        <i class="bi bi-building me-1"></i>Manufacturer
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-specs-btn"
+                            data-bs-toggle="pill" data-bs-target="#tab-specs" type="button" role="tab">
+                        <i class="bi bi-sliders me-1"></i>Technical Specs
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="searchTabsContent">
+                <!-- Tab 1: Part Number -->
+                <div class="tab-pane fade show active" id="tab-pn" role="tabpanel">
+                    <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
+                        <input class="form-control form-control-lg" type="search" name="q"
+                               placeholder="Enter part number, e.g. EEA12875…" style="max-width:420px;" autocomplete="off">
+                        <button class="btn btn-danger btn-lg px-4" type="submit">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+                    </form>
+                    <div class="mt-2 text-white-50 small">Search by Palfinger part number or component name</div>
+                </div>
+
+                <!-- Tab 2: Manufacturer -->
+                <div class="tab-pane fade" id="tab-mfr" role="tabpanel">
+                    <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
+                        <input class="form-control form-control-lg" type="search" name="manufacturer"
+                               placeholder="e.g. FSG, TWK, Hydac, WIKA, IFM…" style="max-width:420px;" autocomplete="off">
+                        <button class="btn btn-danger btn-lg px-4" type="submit">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+                    </form>
+                    <div class="mt-2 text-white-50 small">Find all components from a specific manufacturer</div>
+                </div>
+
+                <!-- Tab 3: Technical Specs -->
+                <div class="tab-pane fade" id="tab-specs" role="tabpanel">
+                    <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
+                        <input class="form-control form-control-lg" type="search" name="specs"
+                               placeholder="e.g. CO-Safety, IP67, M12 Plug, Stainless Steel…" style="max-width:420px;" autocomplete="off">
+                        <button class="btn btn-danger btn-lg px-4" type="submit">
+                            <i class="bi bi-search me-1"></i>Search
+                        </button>
+                    </form>
+                    <div class="mt-2 text-white-50 small">Search across interface, voltage, housing, connector, protection class, and all specification values</div>
+                </div>
+            </div>
+
             <div class="mt-3 text-white-50 small">
                 <i class="bi bi-database me-1"></i>{{ total_components }} components indexed
             </div>

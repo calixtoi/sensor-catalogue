@@ -13,6 +13,13 @@
     <div>
         <h4 class="fw-bold mb-1">
             {% if query %}
+                {% if search_type == 'manufacturer' %}
+                    <span class="badge bg-secondary me-1" style="font-size:0.7rem;vertical-align:middle;">Manufacturer</span>
+                {% elif search_type == 'specs' %}
+                    <span class="badge bg-secondary me-1" style="font-size:0.7rem;vertical-align:middle;">Technical Specs</span>
+                {% else %}
+                    <span class="badge bg-secondary me-1" style="font-size:0.7rem;vertical-align:middle;">Part Number</span>
+                {% endif %}
                 Results for <span class="text-danger">"{{ query }}"</span>
             {% else %}
                 All Components
@@ -21,7 +28,16 @@
         <span class="text-muted small">{{ count }} component{{ count|pluralize }} found</span>
     </div>
     <form class="d-flex gap-2" action="{% url 'catalogue:search' %}" method="GET">
-        <input class="form-control form-control-sm" type="search" name="q" value="{{ query }}" placeholder="Refine search…" style="width:220px;">
+        {% if search_type == 'manufacturer' %}
+        <input class="form-control form-control-sm" type="search" name="manufacturer"
+               value="{{ query }}" placeholder="Search manufacturer…" style="width:220px;">
+        {% elif search_type == 'specs' %}
+        <input class="form-control form-control-sm" type="search" name="specs"
+               value="{{ query }}" placeholder="Search technical specs…" style="width:220px;">
+        {% else %}
+        <input class="form-control form-control-sm" type="search" name="q"
+               value="{{ query }}" placeholder="Refine search…" style="width:220px;">
+        {% endif %}
         <button class="btn btn-sm btn-danger" type="submit"><i class="bi bi-search"></i></button>
     </form>
 </div>
@@ -51,11 +67,14 @@
                             <span class="badge bg-secondary" style="font-size:0.7rem;">{{ comp.subcategory.name }}</span>
                             {% endif %}
                         </div>
+                        {% if comp.manufacturer %}
+                        <div class="text-muted small mb-1"><i class="bi bi-building me-1"></i>{{ comp.manufacturer }}</div>
+                        {% endif %}
+                        {% if comp.interface %}
+                        <div class="text-muted small"><i class="bi bi-activity me-1"></i>{{ comp.interface }}</div>
+                        {% endif %}
                         {% if comp.voltage %}
                         <div class="text-muted small"><i class="bi bi-lightning-charge me-1"></i>{{ comp.voltage }}</div>
-                        {% endif %}
-                        {% if comp.connector_type %}
-                        <div class="text-muted small"><i class="bi bi-plug me-1"></i>{{ comp.connector_type }}</div>
                         {% endif %}
                     </div>
                 </div>

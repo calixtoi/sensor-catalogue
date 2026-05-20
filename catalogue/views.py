@@ -10,6 +10,51 @@ from django.db.models import Q
 from .forms import RegistrationForm, ComponentEditForm, SpecificationFormSet
 from .models import Category, Component, UserProfile
 
+# ── Terms & Abbreviations reference data ─────────────────────────────
+_TERMS_DATA = [
+    {
+        'heading': 'Communication & Electrical',
+        'rows': [
+            ('CO', 'CanOpen is a CAN-based communication protocol and allows to transfer information or process data.'),
+            ('CO-Safety', 'CanOpen – Safety is a protocol extension to the proven CANopen Standard and allows to transfer functionally safe information or process data. In this context the Palfinger specific CANopen Safety protocol is meant, which only works together with Paltronic 40, 150 or 180.'),
+            ('SIL', 'Safety Integrity Level'),
+            ('NC "NPN"', 'Normally closed "type of bipolar transistor"'),
+            ('NO "PNP"', 'Normally open "type of bipolar transistor"'),
+            ('LED', 'Light-emitting diode'),
+            ('DC', 'Direct current'),
+            ('Bit', 'Bit = Binary digit'),
+            ('DT', 'DEUTSCH DT Connector'),
+            ('FS', 'Full scale or final value'),
+            ('dB', 'Dezibel — auxiliary unit of measure used to indicate sound pressure'),
+            ('SPL', 'Sound Pressure Level'),
+        ],
+    },
+    {
+        'heading': 'Materials, Units & Dimensions',
+        'rows': [
+            ('ABS', 'Acrylnitril-Butadien-Styrol-Copolymer'),
+            ('PA.. + GA..', 'Glass fiber reinforced, heat stabilized polyamide'),
+            ('PBT', 'Polybutylenterephtalat'),
+            ('Lumen', 'Lumen is the SI derived unit of luminous flux'),
+            ('L×W×H', 'Housing dimensions: L = Length × W = Width × H = Height'),
+            ('D', 'Housing dimensions: D = Diameter'),
+            ('Hz', 'Hertz is the SI unit for frequency'),
+            ('M12', 'Metric ISO thread with an outer diameter of 12 mm'),
+            ('Sa', 'Assured switching distance or safe switching distance (Sa = Sn × 0.81)'),
+            ('Sn', 'Rated operating distance'),
+        ],
+    },
+    {
+        'heading': 'Catalogue Symbols',
+        'rows': [
+            ('▼ Product Life Cycle: Decline', 'No further use for new products.'),
+            ('✗ / ✔ Component information', 'Component information is not available / is available.'),
+            ('✗ / ✔ EEA number list', 'List with more EEA numbers is not available / is available.'),
+            ('ℹ Additional information', 'Additional information about this product group is available.'),
+        ],
+    },
+]
+
 
 # ── Auth helpers ──────────────────────────────────────────────────────
 
@@ -86,11 +131,22 @@ def home(request):
 
 
 def search(request):
-    query = request.GET.get('q', '').strip()
-    results = Component.objects.none()
+    query        = request.GET.get('q', '').strip()
+    manufacturer = request.GET.get('manufacturer', '').strip()
+    specs        = request.GET.get('specs', '').strip()
+
+    results      = Component.objects.none()
+    search_type  = None
+    active_query = ''
+
+    base_qs = Component.objects.filter(is_active=True).select_related(
+        'category', 'category__parent', 'category__parent__parent'
+    )
 
     if query:
-        results = Component.objects.filter(is_active=True).filter(
+        search_type  = 'partnum'
+        active_query = query
+        results = base_qs.filter(
             Q(part_number__icontains=query) |
             Q(name__icontains=query) |
             Q(description__icontains=query) |
@@ -103,11 +159,42 @@ def search(request):
             Q(max_range__icontains=query) |
             Q(voltage__icontains=query) |
             Q(connector_type__icontains=query)
-        ).select_related('category', 'category__parent', 'category__parent__parent').distinct()
+        ).distinct()
+
+    elif manufacturer:
+        search_type  = 'manufacturer'
+        active_query = manufacturer
+        results = base_qs.filter(
+            manufacturer__icontains=manufacturer
+        ).distinct()
+
+    elif specs:
+        search_type  = 'specs'
+        active_query = specs
+        results = base_qs.filter(
+            Q(part_number__icontains=specs) |
+            Q(name__icontains=specs) |
+            Q(manufacturer__icontains=specs) |
+            Q(interface__icontains=specs) |
+            Q(resolution__icontains=specs) |
+            Q(max_range__icontains=specs) |
+            Q(voltage__icontains=specs) |
+            Q(current__icontains=specs) |
+            Q(connector_type__icontains=specs) |
+            Q(cable_length__icontains=specs) |
+            Q(housing_material__icontains=specs) |
+            Q(housing_dimensions__icontains=specs) |
+            Q(protection_degree__icontains=specs) |
+            Q(temperature_range__icontains=specs) |
+            Q(node_address__icontains=specs) |
+            Q(specifications__key__icontains=specs) |
+            Q(specifications__value__icontains=specs)
+        ).distinct()
 
     return render(request, 'catalogue/search_results.html', {
         'results': results,
-        'query': query,
+        'query': active_query,
+        'search_type': search_type,
         'count': results.count(),
     })
 
@@ -118,6 +205,9 @@ def category_list(request, slug):
 
     has_node_address = False
     has_max_range = False
+    has_interface = False
+    has_resolution = False
+
     if subcategories.exists():
         components = Component.objects.none()
     else:
@@ -126,9 +216,25 @@ def category_list(request, slug):
         ).select_related('category').prefetch_related('specifications')
         has_node_address = components.filter(node_address__gt='').exists()
         has_max_range = components.filter(max_range__gt='').exists()
+        has_interface = components.filter(interface__gt='').exists()
+        has_resolution = components.filter(resolution__gt='').exists()
+
+    # Determine column labels — working lights repurpose resolution as lumen
+    col_resolution_label = 'Resolution'
+    col_max_range_label = 'Max Range'
+    _cc = category
+    while _cc:
+        if _cc.slug == 'working-light':
+            col_resolution_label = 'Lumen'
+            col_max_range_label = 'Additional Info'
+            break
+        _cc = _cc.parent
 
     breadcrumbs = _build_breadcrumbs(category)
     all_root = Category.objects.filter(parent__isnull=True)
+
+    # Terms & Abbreviations page
+    terms_data = _TERMS_DATA if slug == 'terms-abbreviations' else None
 
     return render(request, 'catalogue/category.html', {
         'category': category,
@@ -138,6 +244,11 @@ def category_list(request, slug):
         'all_root': all_root,
         'has_node_address': has_node_address,
         'has_max_range': has_max_range,
+        'has_interface': has_interface,
+        'has_resolution': has_resolution,
+        'col_resolution_label': col_resolution_label,
+        'col_max_range_label': col_max_range_label,
+        'terms_data': terms_data,
     })
 
 
@@ -158,6 +269,17 @@ def component_detail(request, part_number):
     if current_datasheet:
         datasheet_sections = current_datasheet.sections_by_type()
 
+    # Detect label overrides for working lights (resolution = lumen, max_range = additional info)
+    measurement_label = 'Resolution'
+    range_label = 'Max Measurement Range'
+    _cc = component.category
+    while _cc:
+        if _cc.slug == 'working-light':
+            measurement_label = 'Lumen'
+            range_label = 'Additional Info'
+            break
+        _cc = _cc.parent
+
     return render(request, 'catalogue/component_detail.html', {
         'component': component,
         'related_components': related,
@@ -165,6 +287,8 @@ def component_detail(request, part_number):
         'all_datasheets': all_datasheets,
         'current_datasheet': current_datasheet,
         'datasheet_sections': datasheet_sections,
+        'measurement_label': measurement_label,
+        'range_label': range_label,
     })
 
 

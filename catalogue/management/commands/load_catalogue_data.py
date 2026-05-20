@@ -153,10 +153,26 @@ class Command(BaseCommand):
                 'medium temperature in hydraulic tanks.'
             ))
 
-        # ── L3: Object Detection — design families ────────────────────
+        # ── L3: Object Detection — sensor groups ──────────────────────
+        inductive_sensors = _cat(
+            'Inductive Sensors', 'inductive-sensors',
+            parent=obj_det, icon='bi-magnet', order=1,
+            description=(
+                'Inductive proximity sensors for detection of metallic objects. '
+                'Available in cylindrical, rectangular, and pressure-resistant designs.'
+            ))
+        ultrasonic_sensors = _cat(
+            'Ultrasonic Sensors', 'ultrasonic-sensors',
+            parent=obj_det, icon='bi-soundwave', order=2,
+            description=(
+                'Ultrasonic proximity sensors using runtime measurement of '
+                'high-frequency sound pulses for object detection.'
+            ))
+
+        # ── L4: Inductive design families ────────────────────────────
         cylindrical = _cat(
             'Cylindrical Design', 'cylindrical-design',
-            parent=obj_det, icon='bi-circle', order=1,
+            parent=inductive_sensors, icon='bi-circle', order=1,
             description=(
                 'Inductive sensor system. Cylindrical M18 housing. '
                 'Flush mountable. Types: IFC, IG/IGC, XS1N. '
@@ -164,21 +180,23 @@ class Command(BaseCommand):
             ))
         rectangular = _cat(
             'Rectangular Design', 'rectangular-design',
-            parent=obj_det, icon='bi-grid-1x2', order=2,
+            parent=inductive_sensors, icon='bi-grid-1x2', order=2,
             description=(
                 'Inductive sensor system. Rectangular housing. '
                 'Flush mountable. Detection of Fe-Metal. Types: XS7, IL.'
             ))
         pressure_resistant = _cat(
             'Pressure-Resistant Design', 'pressure-resistant-design',
-            parent=obj_det, icon='bi-shield-fill', order=3,
+            parent=inductive_sensors, icon='bi-shield-fill', order=3,
             description=(
                 'Inductive sensor system. M12 × 1 / L = 64mm housing. '
                 'Flush mountable. Pressure-resistant up to 500 bar. '
                 'Precise detection of Fe-Metal. Types: KJD, BHS.'
             ))
+
+        # ── L4: Ultrasonic type ───────────────────────────────────────
         self.cats['ub1000'] = _cat(
-            'UB1000', 'ub1000', parent=obj_det, icon='bi-soundwave', order=4,
+            'UB1000', 'ub1000', parent=ultrasonic_sensors, icon='bi-soundwave', order=1,
             description=(
                 'Ultrasonic sensor system. '
                 'Housing dimensions: M18 × 1 / L = 85mm. '
@@ -186,7 +204,7 @@ class Command(BaseCommand):
                 'Used for object detection.'
             ))
 
-        # ── L4: Cylindrical type variants ─────────────────────────────
+        # ── L5: Cylindrical type variants ─────────────────────────────
         self.cats['ifc'] = _cat(
             'IFC', 'ifc', parent=cylindrical, order=1,
             description=(
@@ -213,7 +231,7 @@ class Command(BaseCommand):
                 'Flush mountable. SIL available.'
             ))
 
-        # ── L4: Rectangular type variants ─────────────────────────────
+        # ── L5: Rectangular type variants ─────────────────────────────
         self.cats['xs7'] = _cat(
             'XS7', 'xs7', parent=rectangular, order=1,
             description=(
@@ -229,7 +247,7 @@ class Command(BaseCommand):
                 'Robust brass white bronze coated housing. Flush mountable. Detection of Fe-Metal.'
             ))
 
-        # ── L4: Pressure-Resistant type variants ──────────────────────
+        # ── L5: Pressure-Resistant type variants ──────────────────────
         self.cats['kjd'] = _cat(
             'KJD', 'kjd', parent=pressure_resistant, order=1,
             description=(
@@ -245,19 +263,42 @@ class Command(BaseCommand):
                 'Flush mountable. Pressure-resistant up to 500 bar. Precise detection of Fe-Metal.'
             ))
 
+        self.cats['inductive-sensors'] = inductive_sensors
+        self.cats['ultrasonic-sensors'] = ultrasonic_sensors
         self.cats['cylindrical-design'] = cylindrical
         self.cats['rectangular-design'] = rectangular
         self.cats['pressure-resistant-design'] = pressure_resistant
-        # Remove obsolete intermediate categories from any previous run
-        Category.objects.filter(slug__in=['inductive-sensors', 'ultrasonic-sensors']).delete()
 
         # ── L3/L4/L5: Angle Measurement ───────────────────────────────
         rotary_encoder = _cat('Rotary Encoder', 'rotary-encoder',
                               parent=angle, icon='bi-arrow-clockwise', order=1)
-        _cat('Inclination Encoder', 'inclination-encoder',
-             parent=angle, icon='bi-bar-chart-line', order=2)
-        _cat('Tilt Switch', 'tilt-switch',
-             parent=angle, icon='bi-phone-landscape', order=3)
+        inclination_encoder = _cat('Inclination Encoder', 'inclination-encoder',
+                                   parent=angle, icon='bi-bar-chart-line', order=2)
+        tilt_switch = _cat('Tilt Switch', 'tilt-switch',
+                           parent=angle, icon='bi-phone-landscape', order=3)
+
+        self.cats['gs66'] = _cat(
+            'GS66', 'gs66', parent=inclination_encoder, order=1,
+            description=(
+                'MEMS based system with Gyro sensor. '
+                'Housing dimensions: □ 66mm. '
+                'Robust anodized aluminium housing. '
+                'Used for vehicle and platform angle measurement. SIL available.'
+            ))
+        self.cats['hg-free'] = _cat(
+            'Hg-free', 'hg-free', parent=tilt_switch, order=1,
+            description=(
+                'Fluid based sensor system. Mercury-free tilt switch. '
+                'Detection of angles of inclination.'
+            ))
+        self.cats['qg40n'] = _cat(
+            'QG40N', 'qg40n', parent=tilt_switch, order=2,
+            description=(
+                'MEMS-Technology tilt switch. '
+                'Housing dimensions: 50×40×25mm (L×W×H). '
+                'Robust arnite housing. '
+                'Detection of angles of inclination. SIL available.'
+            ))
 
         single_turn = _cat('Single Turn', 'single-turn',
                            parent=rotary_encoder, icon='bi-arrow-repeat', order=1)
@@ -291,19 +332,133 @@ class Command(BaseCommand):
         self.cats['angle-measurement'] = angle
         self.cats['pressure-measurement'] = pressure
 
+        # ── L3: Pressure Transmitter ───────────────────────────────────
+        pressure_transmitter = _cat(
+            'Pressure Transmitter', 'pressure-transmitter',
+            parent=pressure, icon='bi-speedometer2', order=1,
+        )
+        self.cats['pressure-transmitter'] = pressure_transmitter
+
+        # ── L4: Transmitter types ──────────────────────────────────────
+        self.cats['hpt1746'] = _cat(
+            'HPT1746', 'hpt1746', parent=pressure_transmitter, order=1,
+            description=(
+                'Metal thin-film pressure transmitter. '
+                'Mechanical connection: G1/4 A. '
+                'Robust stainless-steel housing. '
+                'Used for boom and stabilizer pressure measurement. SIL available.'
+            ))
+        self.cats['hda4746'] = _cat(
+            'HDA4746', 'hda4746', parent=pressure_transmitter, order=2,
+            description=(
+                'Dual output metal thin-film pressure transmitter. '
+                'Mechanical connection: G1/4 A. '
+                'Robust stainless-steel housing. '
+                'Used for boom and stabilizer pressure measurement. SIL available.'
+            ))
+        self.cats['mhs-1'] = _cat(
+            'MHS-1', 'mhs-1', parent=pressure_transmitter, order=3,
+            description=(
+                'Dual output metal thin-film pressure transmitter. '
+                'Mechanical connection: G1/4 A. '
+                'Robust stainless-steel housing. '
+                'Used for boom and stabilizer pressure measurement. SIL available.'
+            ))
+        self.cats['mh-2'] = _cat(
+            'MH-2', 'mh-2', parent=pressure_transmitter, order=4,
+            description=(
+                'Metal thin-film pressure transmitter. '
+                'Mechanical connection: G1/4 A. '
+                'Fiberglass reinforced plastic housing. '
+                'Used for boom pressure measurement.'
+            ))
+
         # ── L2: Signal Devices ────────────────────────────────────────
-        self.cats['acoustical'] = _cat('Acoustical', 'acoustical',
-                                       parent=signal, icon='bi-volume-up', order=1)
-        self.cats['optical'] = _cat('Optical', 'optical',
-                                    parent=signal, icon='bi-lamp', order=2)
+        acoustical = _cat('Acoustical', 'acoustical',
+                          parent=signal, icon='bi-volume-up', order=1)
+        self.cats['acoustical'] = acoustical
+        optical = _cat('Optical', 'optical', parent=signal, icon='bi-lamp', order=2)
+        self.cats['optical'] = optical
+
+        # ── L3: Optical device families ───────────────────────────────
+        strobe_light = _cat(
+            'Strobe Light', 'strobe-light', parent=optical, icon='bi-lightning-charge', order=1,
+            description='Flashing LED signal lights for crane warning and status indication.')
+        steady_light = _cat(
+            'Steady Light', 'steady-light', parent=optical, icon='bi-circle-fill', order=2,
+            description='Steady-on LED signal lights for continuous status indication.')
+        working_light = _cat(
+            'Working Light', 'working-light', parent=optical, icon='bi-lamp', order=3,
+            description='High-intensity LED work lights for crane operation lighting.')
+        tower_light = _cat(
+            'Tower Light', 'tower-light', parent=optical, icon='bi-stack', order=4,
+            description='Multi-segment LED tower lights for crane status indication.')
+
+        # ── L4: Strobe Light types ─────────────────────────────────────
+        self.cats['pdh'] = _cat(
+            'PDH', 'pdh', parent=strobe_light, order=1,
+            description='High design strobe light. Ø75mm × H101mm. Polycarbonate housing.')
+        self.cats['pdl'] = _cat(
+            'PDL', 'pdl', parent=strobe_light, order=2,
+            description='Low design strobe light. Ø75mm × H55mm. Polycarbonate housing.')
+
+        # ── L4: Tower Light type ───────────────────────────────────────
+        self.cats['tl50'] = _cat(
+            'TL50', 'tl50', parent=tower_light, order=1,
+            description='TL50 multi-segment LED tower light. Ø45mm housing. BANNER Engineering.')
+
+        self.cats['steady-light'] = steady_light
+        self.cats['working-light'] = working_light
+
+        # ── L4: Working Light types ────────────────────────────────────
+        self.cats['go410'] = _cat(
+            'GO410', 'go410', parent=working_light, order=1,
+            description='NORDIC LIGHTS GO410. 1200 lm. Compact robust aluminium housing. 18W.')
+        self.cats['go420'] = _cat(
+            'GO420', 'go420', parent=working_light, order=2,
+            description='NORDIC LIGHTS GO420. 2000 lm. Compact robust aluminium housing. 29W.')
+        self.cats['go430'] = _cat(
+            'GO430', 'go430', parent=working_light, order=3,
+            description='NORDIC LIGHTS GO430. 3000 lm. Compact robust aluminium housing. 44W.')
+        self.cats['n4402'] = _cat(
+            'N4402', 'n4402', parent=working_light, order=4,
+            description='NORDIC LIGHTS N4402. 4200 lm high-performance working light.')
+        self.cats['pro330'] = _cat(
+            'PRO330', 'pro330', parent=working_light, order=5,
+            description='NORDIC LIGHTS PRO330. 3000 lm. Glass lens. 28W.')
+
+        # ── L3: Acoustical tone families ──────────────────────────────
+        continuous_tone = _cat(
+            'Continuous Tone', 'continuous-tone',
+            parent=acoustical, icon='bi-soundwave', order=1,
+            description='Buzzer and horn devices emitting a continuous warning tone.')
+        alternating_tone = _cat(
+            'Alternating Tone', 'alternating-tone',
+            parent=acoustical, icon='bi-arrow-repeat', order=2,
+            description='Devices emitting pulsed or alternating warning tones.')
+
+        # ── L4: Continuous Tone types ─────────────────────────────────
+        self.cats['hu-ct'] = _cat(
+            'HU', 'hu-ct', parent=continuous_tone, order=1,
+            description='HU series continuous-tone buzzer. ABS housing, bracket mounting.')
+        self.cats['bus-ct'] = _cat(
+            'BUS', 'bus-ct', parent=continuous_tone, order=2,
+            description='BUS series continuous-tone horn. PA66+15%GF housing.')
+
+        # ── L4: Alternating Tone types ────────────────────────────────
+        self.cats['hu-at'] = _cat(
+            'HU', 'hu-at', parent=alternating_tone, order=1,
+            description='HU series alternating/pulse-tone buzzer. Bracket mounting.')
+        self.cats['bus-at'] = _cat(
+            'BUS', 'bus-at', parent=alternating_tone, order=2,
+            description='BUS series alternating/pulse-tone horn. PA66+15%GF housing.')
 
         # ── L2: General Information ───────────────────────────────────
         _cat('Terms and Abbreviations', 'terms-abbreviations',
              parent=general, icon='bi-book', order=1)
-        _cat('Strategic Focus', 'strategic-focus',
-             parent=general, icon='bi-bullseye', order=2)
-        _cat('Contact Information', 'contact-information',
-             parent=general, icon='bi-person-lines-fill', order=3)
+
+        # Remove deprecated reference categories
+        Category.objects.filter(slug__in=['strategic-focus', 'contact-information']).delete()
 
         self.stdout.write(f'  {Category.objects.count()} categories ready.')
 
@@ -315,6 +470,8 @@ class Command(BaseCommand):
         Component.objects.filter(part_number__in=[
             'EEA11234', 'EEA11235', 'EEA15201', 'EEA13002',
             'EEA14100', 'EEA14101',  # replaced by structured TBN25/TBN58/MH-II-GS60 data
+            'EEA13001',              # not a UB1000 product
+            'EEA15200',              # replaced by structured HPT1746/HDA4746/MHS-1/MH-2 data
         ]).delete()
 
         rope_data = [
@@ -777,7 +934,7 @@ class Command(BaseCommand):
                 'description': '',
                 'manufacturer': 'Pepperl+Fuchs',
                 'interface': 'Switching (PNP)',
-                'max_range': '1000mm',
+                'max_range': '70–1000mm',
                 'voltage': '10–30 V DC',
                 'connector_type': 'M12 Plug',
                 'housing_dimensions': 'M18 × 1 / L = 85mm',
@@ -896,72 +1053,525 @@ class Command(BaseCommand):
             action = 'Created' if created else 'Updated'
             self.stdout.write(f'  {action}: {part_number} – MH-II-GS60 Multi Turn {gear_ratio}')
 
-        other_components = [
-            {
-                'part_number': 'EEA12875',
-                'name': 'Tower Light',
-                'category': self.cats['optical'],
+        # ── Inclination Encoder (GS66) ────────────────────────────────
+        _gs66_overview = [
+            ('Sensor Type', 'MEMS based system with Gyro sensor', ''),
+            ('Housing Dimensions', '□ 66mm', ''),
+            ('Housing', 'Robust anodized aluminium', ''),
+            ('Application', 'Vehicle and platform angle measurement', ''),
+            ('Measurement Axes', 'x/y', ''),
+            ('SIL', 'Available', ''),
+        ]
+        # (part_number, cable_length, connector_type, node_address)
+        inclination_data = [
+            ('EEA14957', '0.2m', 'M12 Plug', '0x31'),
+            ('EEA13147', '4m',   'Open end', ''),
+            ('EEA13148', '10m',  'Open end', ''),
+        ]
+        for part_number, cable_length, connector_type, node_address in inclination_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Inclination Encoder – GS66',
+                    'category': self.cats['gs66'],
+                    'description': '',
+                    'manufacturer': 'FSG',
+                    'interface': 'CO-Safety',
+                    'resolution': '0.01°',
+                    'cable_length': cable_length,
+                    'connector_type': connector_type,
+                    'node_address': node_address,
+                    'max_range': '±15°',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                    'housing_material': 'Aluminium',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_gs66_overview):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – Inclination Encoder GS66')
+
+        # ── Tilt Switch (Hg-free) ─────────────────────────────────────
+        # (part_number, additional_info, housing_dims, housing_mat)
+        hg_free_data = [
+            ('EEA15297', 'Without mounting plate', '63.5 × 45 × 33.5mm (L×W×H)', 'Aluminium'),
+            ('EEA15298', 'With mounting plate',    '63.5 × 45 × 33.5mm (L×W×H)', 'Aluminium'),
+            ('EEA12409', 'With mounting plate',    '50 × 50 × 24mm (L×W×H)',      'Polyamid'),
+        ]
+        for part_number, additional_info, housing_dims, housing_mat in hg_free_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Tilt Switch – Hg-free',
+                    'category': self.cats['hg-free'],
+                    'description': '',
+                    'manufacturer': 'HERMETIKO Bauteile GmbH',
+                    'interface': 'NO "PNP"',
+                    'max_range': '0° to +180°',
+                    'connector_type': 'M12 Plug',
+                    'housing_dimensions': housing_dims,
+                    'housing_material': housing_mat,
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = [
+                ('Sensor Type', 'Fluid based sensor system', ''),
+                ('Housing Dimensions', housing_dims, ''),
+                ('Housing', f'Robust {housing_mat.lower()} housing', ''),
+                ('Mounting', additional_info, ''),
+                ('Application', 'Detection of angles of inclination', ''),
+            ]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – Tilt Switch Hg-free [{additional_info}]')
+
+        # ── Tilt Switch (QG40N) ───────────────────────────────────────
+        _qg40n_overview = [
+            ('Sensor Type', 'MEMS-Technology tilt switch', ''),
+            ('Housing Dimensions', '50×40×25mm (L×W×H)', ''),
+            ('Housing', 'Robust arnite', ''),
+            ('Mounting', 'Mounting plate', ''),
+            ('Application', 'Detection of angles of inclination', ''),
+            ('SIL', 'Available', ''),
+        ]
+        # (part_number, max_range)
+        qg40n_data = [
+            ('EEA14003', '0 to +230°, -50 to +235°'),
+            ('EEA16042', '-60 to +245°, -7 to +7°'),
+        ]
+        for part_number, max_range in qg40n_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Tilt Switch – QG40N',
+                    'category': self.cats['qg40n'],
+                    'description': '',
+                    'manufacturer': 'DIS sensors',
+                    'interface': '2x NO "PNP"',
+                    'max_range': max_range,
+                    'connector_type': 'M12 Plug',
+                    'housing_dimensions': '50×40×25mm (L×W×H)',
+                    'housing_material': 'Arnite',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_qg40n_overview):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – Tilt Switch QG40N [{max_range}]')
+
+        # ── Pressure Transmitters – HPT1746 (HYDAC) ──────────────────
+        _hpt1746_overview = [
+            ('Sensor Type', 'Metal thin-film sensor', ''),
+            ('Mechanical Connection', 'G1/4 A', ''),
+            ('Housing', 'Robust stainless-steel', ''),
+            ('Application', 'Boom and stabilizer pressure measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        for part_number, max_range in [
+            ('EEA18777', '0...250bar'),
+            ('EEA18778', '0...400bar'),
+            ('EEA18779', '0...600bar'),
+        ]:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Pressure Transmitter – HPT1746',
+                    'category': self.cats['hpt1746'],
+                    'description': '',
+                    'manufacturer': 'Hydac',
+                    'interface': '4...20mA & 20...4mA',
+                    'max_range': max_range,
+                    'connector_type': 'M12 Plug',
+                    'housing_material': 'Stainless Steel',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_hpt1746_overview):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – HPT1746 [{max_range}]')
+
+        # ── Pressure Transmitters – HDA4746 (HYDAC) ──────────────────
+        _hda4746_overview = [
+            ('Sensor Type', 'Metal thin-film sensor', ''),
+            ('Mechanical Connection', 'G1/4 A', ''),
+            ('Housing', 'Robust stainless-steel', ''),
+            ('Application', 'Boom and stabilizer pressure measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        for part_number, max_range, pressure_ratings in [
+            ('EEA5762',     '0...600bar', '600/1000bar'),
+            ('EEA13547',    '0...600bar', '600/600bar'),
+            ('B-W730-09-00', '0...250bar', '250/250bar'),
+        ]:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Pressure Transmitter – HDA4746',
+                    'category': self.cats['hda4746'],
+                    'description': '',
+                    'manufacturer': 'Hydac',
+                    'interface': '2 x 4...20mA',
+                    'max_range': max_range,
+                    'connector_type': 'M12 Plug',
+                    'housing_material': 'Stainless Steel',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = list(_hda4746_overview) + [('Pressure Ratings', pressure_ratings, '')]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – HDA4746 [{pressure_ratings}]')
+
+        # ── Pressure Transmitters – MHS-1 (WIKA) ─────────────────────
+        _mhs1_overview = [
+            ('Sensor Type', 'Metal thin-film sensor', ''),
+            ('Mechanical Connection', 'G1/4 A', ''),
+            ('Housing', 'Robust stainless-steel', ''),
+            ('Application', 'Boom and stabilizer pressure measurement', ''),
+            ('SIL', 'Available', ''),
+        ]
+        comp, created = Component.objects.update_or_create(
+            part_number='EEA5763',
+            defaults={
+                'name': 'Pressure Transmitter – MHS-1',
+                'category': self.cats['mhs-1'],
                 'description': '',
-                'voltage': '12–30 V DC',
+                'manufacturer': 'WIKA',
+                'interface': '2 x 4...20mA',
+                'max_range': '0...600bar',
                 'connector_type': 'M12 Plug',
-                'housing_material': 'ABS',
-                'housing_dimensions': 'Ø45 mm × 97.8 mm',
-                'colors': 'Red, Yellow, Green',
-                'protection_degree': 'IP67',
-                'temperature_range': '-25 °C to +70 °C',
-                'pin_configuration': 'Pin 1: Red | Pin 2: Yellow and Green',
-                'specifications': [
-                    ('Sensor Type', 'LED Tower Light', ''),
-                    ('Application', 'Crane status indication', ''),
-                    ('Light source', 'LED', ''),
-                    ('Light segment material', 'Polycarbonate', ''),
-                    ('Number of segments', '3', ''),
-                    ('Flash frequency', '1', 'Hz'),
-                ],
-            },
-            {
-                'part_number': 'EEA13001',
-                'name': 'Ultrasonic Sensor',
-                'category': self.cats['ub1000'],
-                'description': '',
-                'voltage': '15–30 V DC',
-                'current': '≤ 60 mA',
-                'connector_type': 'M12 (4-pin)',
-                'housing_material': 'PBT',
-                'housing_dimensions': 'Ø30 × 75 mm',
-                'protection_degree': 'IP67',
-                'temperature_range': '-25 °C to +70 °C',
-                'specifications': [
-                    ('Sensor Type', 'Ultrasonic proximity sensor', ''),
-                    ('Application', 'Object detection in crane and industrial applications', ''),
-                    ('Detection range', '0.2–4', 'm'),
-                    ('Beam angle', '10', '°'),
-                    ('Output', 'NPN/PNP switching', ''),
-                    ('Response time', '< 40', 'ms'),
-                ],
-            },
-            {
-                'part_number': 'EEA15200',
-                'name': 'Pressure Transmitter',
-                'category': self.cats['pressure-measurement'],
-                'description': '',
+                'housing_material': 'Stainless Steel',
                 'voltage': '10–30 V DC',
-                'current': '4–20 mA (2-wire)',
-                'connector_type': 'DIN 43650 / M12',
-                'housing_material': 'Stainless Steel 316L',
-                'housing_dimensions': 'Ø30 × 80 mm',
                 'protection_degree': 'IP67',
-                'temperature_range': '-40 °C to +125 °C',
-                'interface': '4...20mA',
-                'specifications': [
-                    ('Sensor Type', 'Ceramic capacitive pressure transmitter', ''),
-                    ('Application', 'Hydraulic circuit monitoring', ''),
-                    ('Pressure range', '0–400', 'bar'),
-                    ('Accuracy', '±0.5 %', 'FS'),
-                    ('Overload pressure', '600', 'bar'),
-                    ('Process connection', 'G1/4 male', ''),
-                ],
             },
+        )
+        comp.specifications.all().delete()
+        specs = list(_mhs1_overview) + [('Pressure Ratings', '600/1000bar', '')]
+        for order, (key, value, unit) in enumerate(specs):
+            Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+        action = 'Created' if created else 'Updated'
+        self.stdout.write(f'  {action}: EEA5763 – MHS-1')
+
+        # ── Pressure Transmitters – MH-2 (WIKA) ──────────────────────
+        _mh2_overview = [
+            ('Sensor Type', 'Metal thin-film sensor', ''),
+            ('Mechanical Connection', 'G1/4 A', ''),
+            ('Housing', 'Fiberglass reinforced plastic', ''),
+            ('Application', 'Boom pressure measurement', ''),
+            ('Notes', 'Attractive price-performance ratio', ''),
+        ]
+        for part_number, max_range in [
+            ('EEA4165',  '0...600bar'),
+            ('YE63041',  '0...400bar'),
+            ('MW013205', '0...250bar'),
+        ]:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Pressure Transmitter – MH-2',
+                    'category': self.cats['mh-2'],
+                    'description': '',
+                    'manufacturer': 'WIKA',
+                    'interface': '4...20mA',
+                    'max_range': max_range,
+                    'connector_type': 'M12 Plug',
+                    'housing_material': 'Fiberglass reinforced plastic',
+                    'voltage': '10–30 V DC',
+                    'protection_degree': 'IP67',
+                },
+            )
+            comp.specifications.all().delete()
+            specs = list(_mh2_overview) + [('Connection Type', '2-wire', '')]
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – MH-2 [{max_range}]')
+
+        # ── Acoustical Devices – GREWUS ───────────────────────────────
+        # column mapping: voltage=voltage, resolution=SPL, cable_length+connector_type=connection,
+        # max_range=additional info
+        grewus_data = [
+            # (cat_key, part_number, voltage, spl, cable_length, connector_type, additional_info, specs)
+            ('hu-ct', 'EEA6193', '10...100V DC', '90dB', '2m', 'Open end', '', [
+                ('Tone Type', 'Continuous', ''),
+                ('Tone Frequency', '2000 to 3000', 'Hz'),
+                ('Housing Dimensions', 'Ø = 63mm, H = 38mm', ''),
+                ('Housing Material', 'ABS', ''),
+                ('Mounting', 'With bracket', ''),
+                ('Application', 'Maximum load warning', ''),
+            ]),
+            ('hu-ct', 'EEA11459', '10...100V DC', '90dB', '4m', 'Open end', '', [
+                ('Tone Type', 'Continuous', ''),
+                ('Tone Frequency', '2000 to 3000', 'Hz'),
+                ('Housing Dimensions', 'Ø = 63mm, H = 38mm', ''),
+                ('Housing Material', 'ABS', ''),
+                ('Mounting', 'With bracket', ''),
+                ('Application', 'Maximum load warning', ''),
+            ]),
+            ('bus-ct', 'EEA6194', '9...30V DC', '98...106dB', '1.2m', 'Open end', 'H6-Horn', [
+                ('Tone Type', 'Continuous', ''),
+                ('Tone Frequency', '1200 to 1600', 'Hz'),
+                ('Housing Dimensions', '98 × 36 × 73mm (L×W×H)', ''),
+                ('Housing Material', 'PA66 + 15% GF', ''),
+                ('Mounting', 'With housing', ''),
+                ('Application', 'Additional warning', ''),
+            ]),
+            ('hu-at', 'EEA6192', '10...100V DC', '90dB', '2m', 'Open end', '', [
+                ('Tone Type', 'Pulse', ''),
+                ('Tone Frequency', '2600 to 3000', 'Hz'),
+                ('Housing Dimensions', 'Ø = 63mm, H = 38mm', ''),
+                ('Housing Material', 'ABS', ''),
+                ('Mounting', 'With bracket', ''),
+            ]),
+            ('hu-at', 'EEA11541', '9...35V DC', '90dB', '1m', 'Open end',
+             '60 ON/OFF cycles/min or constant', [
+                ('Tone Type', 'Pulse and constant', ''),
+                ('Tone Frequency', '2300 to 3300', 'Hz'),
+                ('Housing Dimensions', 'Ø = 63mm, H = 38mm', ''),
+                ('Housing Material', 'PA66 + 15% GF', ''),
+                ('Mounting', 'With bracket', ''),
+            ]),
+            ('bus-at', 'EEA18599', '10...32V DC', '85dB', '1m', 'Open end', 'White Noise', [
+                ('Tone Type', 'Pulse', ''),
+                ('Tone Frequency', 'White Noise', ''),
+                ('Housing Dimensions', '98 × 43 × 73mm (L×W×H)', ''),
+                ('Housing Material', 'PA66 + 15% GF', ''),
+                ('Mounting', 'With bracket', ''),
+            ]),
+        ]
+        _cat_name = {
+            'hu-ct': 'Continuous Tone – HU',
+            'bus-ct': 'Continuous Tone – BUS',
+            'hu-at': 'Alternating Tone – HU',
+            'bus-at': 'Alternating Tone – BUS',
+        }
+        for cat_key, part_number, voltage, spl, cable_length, connector_type, additional_info, specs in grewus_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': f'Acoustic Device – {_cat_name[cat_key]}',
+                    'category': self.cats[cat_key],
+                    'description': '',
+                    'manufacturer': 'GREWUS',
+                    'voltage': voltage,
+                    'resolution': spl,
+                    'cable_length': cable_length,
+                    'connector_type': connector_type,
+                    'max_range': additional_info,
+                    'protection_degree': 'IP54',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – {_cat_name[cat_key]} [{voltage}, {spl}]')
+
+        # ── Working Lights – NORDIC LIGHTS ───────────────────────────────
+        # resolution = lumen value (used as "Lumen" column in category table)
+        # max_range  = additional info codes from catalogue legend
+        _nl_base_specs = [
+            ('Light Source', 'LED', ''),
+            ('Housing', 'Robust aluminium', ''),
+            ('Colour Temperature', '5000', 'K'),
+        ]
+        nordic_lights_data = [
+            # (cat_key, part_number, lumen, power_w, connector, additional_info, extra_specs)
+            ('go410', 'EEA15761', '1200', '18', 'DT-2 (2-pin)', '(6), (7)', []),
+            ('go410', 'EEA18613', '1200', '18', 'DT-2 (2-pin)', '(6), (8)', []),
+            ('go420', 'EEA15835', '2000', '29', 'DT-2 (2-pin)', '(1), (8)', []),
+            ('go420', 'EEA14958', '2000', '29', 'DT-2 (2-pin)', '(1), (7)', []),
+            ('go430', 'EEA19970', '3000', '44', 'DT-2 (2-pin)', '(1), (7)', []),
+            ('n4402', 'EEA11854', '4200', '',   'DT-2 (2-pin)', '(4), (7)', []),
+            ('n4402', 'EEA17513', '4200', '',   'DT-2 (2-pin)', '(3), (7)', []),
+            ('pro330', 'YE80410', '3000', '28', 'DT-1 (2-pin)', '(2), (7)', [('Lens', 'Glass', '')]),
+        ]
+        _nl_type_name = {
+            'go410': 'GO410', 'go420': 'GO420', 'go430': 'GO430',
+            'n4402': 'N4402', 'pro330': 'PRO330',
+        }
+        for cat_key, part_number, lumen, power_w, connector, additional_info, extra_specs in nordic_lights_data:
+            defaults = {
+                'name': f'Working Light – {_nl_type_name[cat_key]}',
+                'category': self.cats[cat_key],
+                'description': '',
+                'manufacturer': 'NORDIC LIGHTS',
+                'voltage': '9...32V DC',
+                'resolution': lumen,
+                'interface': '',
+                'connector_type': connector,
+                'max_range': additional_info,
+                'housing_material': 'Aluminium',
+                'protection_degree': 'IP67',
+                'temperature_range': '-40 °C to +85 °C',
+            }
+            if power_w:
+                defaults['power'] = f'{power_w}W'
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number, defaults=defaults)
+            comp.specifications.all().delete()
+            specs = list(_nl_base_specs)
+            if power_w:
+                specs.append(('Power Consumption', power_w, 'W'))
+            specs.append(('Lumen', lumen, 'lm'))
+            specs.append(('Additional Info', additional_info, ''))
+            specs.extend(extra_specs)
+            for order, (key, value, unit) in enumerate(specs):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – Working Light {_nl_type_name[cat_key]} [{lumen} lm]')
+
+        # ── Optical Devices – AUER Signal (Strobe / Steady) ──────────────
+        _auer_pdh_overview = [
+            ('Sensor Type', 'PDH LED strobe light', ''),
+            ('Design', 'High Design', ''),
+            ('Housing Dimensions', 'Ø75mm × H101mm', ''),
+            ('Housing Material', 'Polycarbonate', ''),
+            ('Light Source', 'White LEDs', ''),
+            ('Flash Frequency', '1', 'Hz'),
+            ('Application', 'Crane warning and status indication', ''),
+        ]
+        pdh_data = [
+            ('EEA15937', 'Green'),
+            ('EEA17496', 'Blue'),
+            ('EEA17497', 'Orange'),
+            ('EEA17498', 'White'),
+            ('EEA17499', 'Red'),
+        ]
+        for part_number, color in pdh_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Strobe Light – PDH',
+                    'category': self.cats['pdh'],
+                    'description': '',
+                    'manufacturer': 'AUER Signal',
+                    'interface': color,
+                    'voltage': '9...36V DC',
+                    'connector_type': 'M12 Plug',
+                    'housing_dimensions': 'Ø75mm × H101mm',
+                    'housing_material': 'Polycarbonate',
+                    'protection_degree': 'IP65',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_auer_pdh_overview):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – Strobe PDH [{color}]')
+
+        _auer_pdl_overview = [
+            ('Sensor Type', 'PDL LED strobe light', ''),
+            ('Design', 'Low Design', ''),
+            ('Housing Dimensions', 'Ø75mm × H55mm', ''),
+            ('Housing Material', 'Polycarbonate', ''),
+            ('Light Source', 'White LEDs', ''),
+            ('Flash Frequency', '1', 'Hz'),
+            ('Application', 'Crane warning and status indication', ''),
+        ]
+        comp, created = Component.objects.update_or_create(
+            part_number='EEA5443',
+            defaults={
+                'name': 'Strobe Light – PDL',
+                'category': self.cats['pdl'],
+                'description': '',
+                'manufacturer': 'AUER Signal',
+                'interface': 'Orange',
+                'voltage': '9...35V DC',
+                'cable_length': '2.65m',
+                'connector_type': 'Open end',
+                'housing_dimensions': 'Ø75mm × H55mm',
+                'housing_material': 'Polycarbonate',
+                'protection_degree': 'IP65',
+            },
+        )
+        comp.specifications.all().delete()
+        for order, (key, value, unit) in enumerate(_auer_pdl_overview):
+            Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+        action = 'Created' if created else 'Updated'
+        self.stdout.write(f'  {action}: EEA5443 – Strobe PDL [Orange]')
+
+        _auer_steady_overview = [
+            ('Sensor Type', 'LED steady light', ''),
+            ('Design', 'Low Design', ''),
+            ('Housing Dimensions', 'Ø75mm × H55mm', ''),
+            ('Housing Material', 'Polycarbonate', ''),
+            ('Light Source', 'High-brightness LEDs', ''),
+            ('Application', 'Crane status indication', ''),
+        ]
+        comp, created = Component.objects.update_or_create(
+            part_number='EEA17039',
+            defaults={
+                'name': 'Steady Light',
+                'category': self.cats['steady-light'],
+                'description': '',
+                'manufacturer': 'AUER Signal',
+                'interface': 'Orange',
+                'voltage': '20...30V DC',
+                'cable_length': '0.15m',
+                'connector_type': 'M12 Plug',
+                'housing_dimensions': 'Ø75mm × H55mm',
+                'housing_material': 'Polycarbonate',
+                'protection_degree': 'IP65',
+            },
+        )
+        comp.specifications.all().delete()
+        for order, (key, value, unit) in enumerate(_auer_steady_overview):
+            Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+        action = 'Created' if created else 'Updated'
+        self.stdout.write(f'  {action}: EEA17039 – Steady Light [Orange]')
+
+        # ── Optical Devices – BANNER Engineering (TL50 Tower Light) ──────
+        _tl50_overview = [
+            ('Sensor Type', 'LED Tower Light', ''),
+            ('Application', 'Crane status indication', ''),
+            ('Light Source', 'LED', ''),
+            ('Light Segment Material', 'Polycarbonate', ''),
+            ('Number of Segments', '3', ''),
+            ('Flash Frequency', '1', 'Hz'),
+        ]
+        tl50_data = [
+            ('EEA12875', 'Red, Yellow and Green', 'Ø45mm × 97.8mm', '12–30 V DC'),
+            ('EEA14941', 'Red, Yellow and Green', 'Ø45mm × 97.8mm', '12–30 V DC'),
+        ]
+        for part_number, colors, dims, voltage in tl50_data:
+            comp, created = Component.objects.update_or_create(
+                part_number=part_number,
+                defaults={
+                    'name': 'Tower Light – TL50',
+                    'category': self.cats['tl50'],
+                    'description': '',
+                    'manufacturer': 'BANNER Engineering',
+                    'interface': colors,
+                    'voltage': voltage,
+                    'connector_type': 'M12 Plug',
+                    'housing_material': 'ABS',
+                    'housing_dimensions': dims,
+                    'protection_degree': 'IP67',
+                    'temperature_range': '-25 °C to +70 °C',
+                },
+            )
+            comp.specifications.all().delete()
+            for order, (key, value, unit) in enumerate(_tl50_overview):
+                Specification.objects.create(component=comp, key=key, value=value, unit=unit, order=order)
+            action = 'Created' if created else 'Updated'
+            self.stdout.write(f'  {action}: {part_number} – TL50 Tower Light [{colors}]')
+
+        other_components = [
             {
                 'part_number': 'EEA12876',
                 'name': 'Buzzer',

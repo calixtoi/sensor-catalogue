@@ -9,7 +9,7 @@ register = template.Library()
 @register.filter
 def manufacturer_logo_url(name):
     """Return the static URL for a manufacturer logo, or '' if no file exists."""
-    for ext in ('png', 'jpg', 'jpeg', 'svg'):
+    for ext in ('png', 'jpg', 'jpeg', 'svg', 'gif'):
         path = f'img/manufacturers/{name}.{ext}'
         if static_find(path):
             return static(path)
