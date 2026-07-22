@@ -456,9 +456,10 @@ class Command(BaseCommand):
         # ── L2: General Information ───────────────────────────────────
         _cat('Terms and Abbreviations', 'terms-abbreviations',
              parent=general, icon='bi-book', order=1)
-
-        # Remove deprecated reference categories
-        Category.objects.filter(slug__in=['strategic-focus', 'contact-information']).delete()
+        _cat('Strategic Focus', 'strategic-focus',
+             parent=general, icon='bi-lightning-charge', order=2)
+        _cat('Contact Information', 'contact-information',
+             parent=general, icon='bi-person-lines-fill', order=3)
 
         self.stdout.write(f'  {Category.objects.count()} categories ready.')
 

@@ -1,0 +1,4847 @@
+{
+  "sensors": [
+    {
+      "part_number": "EEA12091",
+      "name": "SL00/GS80",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "3500mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 3500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □80mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10033",
+      "name": "SL00/GS80",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "3500mm",
+      "max_range": "",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "3500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □80mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10029",
+      "name": "SL00/GS80",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "3500mm",
+      "max_range": "",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "3500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □80mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12092",
+      "name": "SL00/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "4800mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 4800mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10034",
+      "name": "SL00/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "4800mm",
+      "max_range": "",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "4800mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10030",
+      "name": "SL00/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "3800mm",
+      "max_range": "",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "3800mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 16:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, compact plastic housing with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11807",
+      "name": "SL00/GS160",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x17",
+      "max_range": "13500mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x17, 13500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 160mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11808",
+      "name": "SL00/GS160",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x1B",
+      "max_range": "13500mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x1B, 13500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 160mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14967",
+      "name": "SL00/GS160",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "13500mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 13500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 160mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11809",
+      "name": "SL00/GS210",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x17",
+      "max_range": "18000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x17, 18000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 206mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11810",
+      "name": "SL00/GS210",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x1B",
+      "max_range": "18000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x1B, 18000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 206mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14968",
+      "name": "SL00/GS210",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "18000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 18000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 206mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17356",
+      "name": "SL00/GS210",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x1D",
+      "max_range": "18000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x1D, 18000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 32:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Drum diameter: 206mm, robust design, open drum with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15324",
+      "name": "SL30/GS86",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "9500mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 9500mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 64:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □86mm, robust design, high acc. with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18536",
+      "name": "SL30/GS86",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "6000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 6000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 64:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □86mm, robust design, high acc. with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15326",
+      "name": "SL30/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "10000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 10000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 64:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, robust design, high acc. with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15327",
+      "name": "SL30/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "16000mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 16000mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 64:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, robust design, high acc. with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15328",
+      "name": "SL30/GS130",
+      "category_slug": "linear-encoder-rope",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "21300mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 21300mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, 64:1 backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □130mm, robust design, high acc. with MH-II-GS60 Encoder",
+          ""
+        ],
+        [
+          "Application",
+          "Extension length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12093",
+      "name": "HLT1100",
+      "category_slug": "linear-encoder-cylinder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "1435mm",
+      "resolution": "1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 1435mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetostriction sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø56mm x L=40mm, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10035",
+      "name": "HLT1100",
+      "category_slug": "linear-encoder-cylinder",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "1435mm",
+      "max_range": "",
+      "resolution": "0.5% FS",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.5% FS",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "1435mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetostriction sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø56mm x L=40mm, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Outrigger length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11803",
+      "name": "HLT1100",
+      "category_slug": "linear-encoder-cylinder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x11",
+      "max_range": "631mm",
+      "resolution": "0.1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x11, 631mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetostriction sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø56mm x L=63mm, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14711",
+      "name": "HLT1100",
+      "category_slug": "linear-encoder-cylinder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x05",
+      "max_range": "631mm",
+      "resolution": "0.05mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.05mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x05, 631mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetostriction sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø56mm x L=63mm, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "YE81750",
+      "name": "HLT1100",
+      "category_slug": "linear-encoder-cylinder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "0x09",
+      "max_range": "975mm",
+      "resolution": "0.05mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.05mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x09, 975mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetostriction sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø48mm x L=21mm, for full cylinder integration",
+          ""
+        ],
+        [
+          "Application",
+          "Boom angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6328A",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "3m",
+      "connector_type": "M12 Plug",
+      "node_address": "Length = 510mm",
+      "max_range": "",
+      "resolution": "20 to 500mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "20 to 500mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 510mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6329A",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "3m",
+      "connector_type": "M12 Plug",
+      "node_address": "Length = 740mm",
+      "max_range": "",
+      "resolution": "20 to 730mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "20 to 730mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 740mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6330A",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "3m",
+      "connector_type": "M12 Plug",
+      "node_address": "Length = 960mm",
+      "max_range": "",
+      "resolution": "20 to 950mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "20 to 950mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 960mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6331A",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "3m",
+      "connector_type": "M12 Plug",
+      "node_address": "Length = 1055mm",
+      "max_range": "",
+      "resolution": "20 to 1045mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "20 to 1045mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 1055mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12592",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "Length = 750mm",
+      "max_range": "",
+      "resolution": "20 to 740mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "20 to 740mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 750mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10031A",
+      "name": "ITS-65",
+      "category_slug": "tank-sensor",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "3m",
+      "connector_type": "M12 Plug",
+      "node_address": "Length = 1055mm",
+      "max_range": "",
+      "resolution": "140 to 1045mm, -40 to +100°C",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "140 to 1045mm, -40 to +100°C",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Length = 1055mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Capacitive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 65mm, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Filling level and medium temperature detection in hydraulic tanks",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA3104",
+      "name": "IFC",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NC \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 50mm",
+      "max_range": "",
+      "resolution": "5.7mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NC \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "5.7mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 50mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M12 x 1 / L, robust brass white bronze coated housing, non-flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of steel, stainless steel, brass, aluminium and copper",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA4020",
+      "name": "IFC",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 50mm",
+      "max_range": "",
+      "resolution": "5.7mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "5.7mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 50mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M12 x 1 / L, robust brass white bronze coated housing, non-flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of steel, stainless steel, brass, aluminium and copper",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA2411",
+      "name": "IG and IGC",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NO or NC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 70mm",
+      "max_range": "",
+      "resolution": "6.5mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO or NC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "6.5mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 70mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M18 x 1 / L, robust brass white bronze coated housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of steel, stainless steel, brass, aluminium and copper",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA3320",
+      "name": "IG and IGC",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NC \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 46mm",
+      "max_range": "",
+      "resolution": "6.5mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NC \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "6.5mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 46mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M18 x 1 / L, robust brass white bronze coated housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of steel, stainless steel, brass, aluminium and copper",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA2813",
+      "name": "IG and IGC",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 46mm",
+      "max_range": "",
+      "resolution": "6.5mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "6.5mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 46mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M18 x 1 / L, robust brass white bronze coated housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of steel, stainless steel, brass, aluminium and copper",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12214",
+      "name": "XS1N",
+      "category_slug": "cylindrical-design",
+      "manufacturer": "",
+      "interface": "NO and NC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "L = 51mm",
+      "max_range": "",
+      "resolution": "4mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO and NC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "4mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "L = 51mm",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M18 x 1 / L, robust nickel-plated brass housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Object detection",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10020",
+      "name": "XS7",
+      "category_slug": "rectangular-design",
+      "manufacturer": "",
+      "interface": "NC \"PNP\"",
+      "cable_length": "4m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "8.1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NC \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "8.1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "4m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "26 x 26 x 13mm (LxWxH), robust PBT housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA10193",
+      "name": "XS7",
+      "category_slug": "rectangular-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "3m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "8.1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "8.1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "3m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "26 x 26 x 13mm (LxWxH), robust PBT housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11573",
+      "name": "XS7",
+      "category_slug": "rectangular-design",
+      "manufacturer": "",
+      "interface": "NC \"PNP\"",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "8.1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NC \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "8.1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "26 x 26 x 13mm (LxWxH), robust PBT housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11513",
+      "name": "XS7",
+      "category_slug": "rectangular-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "8.1mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "8.1mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "26 x 26 x 13mm (LxWxH), robust PBT housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6379",
+      "name": "IL",
+      "category_slug": "rectangular-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "2m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "1.62mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "1.62mm",
+          ""
+        ],
+        [
+          "Connection",
+          "2m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "44 x 8 x 8mm (LxWxH), robust brass white bronze coated housing, flush mountable",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6089",
+      "name": "BHS",
+      "category_slug": "pressure-resistant-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "with fixed stop",
+      "max_range": "",
+      "resolution": "2.0mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "2.0mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "with fixed stop",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M12 x 1 / L = 64mm, flush mountable, pressure-resistant up to 500 bar",
+          ""
+        ],
+        [
+          "Application",
+          "Precise detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11606",
+      "name": "BHS",
+      "category_slug": "pressure-resistant-design",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "without fixed stop",
+      "max_range": "",
+      "resolution": "2.0mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "2.0mm",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "without fixed stop",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Inductive sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M12 x 1 / L = 64mm, flush mountable, pressure-resistant up to 500 bar",
+          ""
+        ],
+        [
+          "Application",
+          "Precise detection of Fe-Metal",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6396",
+      "name": "UB1000",
+      "category_slug": "ub1000",
+      "manufacturer": "",
+      "interface": "10...30V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "70-1000mm",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "10...30V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "70-1000mm",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Runtime measurement of high-frequency sound pulses",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "M18 x 1 / L = 85mm, robust nickel-plated brass housing",
+          ""
+        ],
+        [
+          "Application",
+          "Object detection",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11087",
+      "name": "TBN25",
+      "category_slug": "tbn25",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "12 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "12 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 25mm, Palfinger-specific, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14709",
+      "name": "TBN25",
+      "category_slug": "tbn25",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.1m",
+      "connector_type": "M12 Plug",
+      "node_address": "v-signal",
+      "max_range": "0x05",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "1.1m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "v-signal, 0x05",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 25mm, Palfinger-specific, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "YE81753",
+      "name": "TBN25",
+      "category_slug": "tbn25",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.1m",
+      "connector_type": "M12 Plug",
+      "node_address": "v-signal",
+      "max_range": "0x09",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "1.1m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "v-signal, 0x09",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 25mm, Palfinger-specific, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA9819A",
+      "name": "TBN25",
+      "category_slug": "tbn25",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "12 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "12 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 25mm, Palfinger-specific, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12097B",
+      "name": "TBN58",
+      "category_slug": "tbn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.5m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x11",
+      "max_range": "",
+      "resolution": "12 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "12 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "1.5m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x11",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Synchro flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11086A",
+      "name": "TBN58",
+      "category_slug": "tbn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "5m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "12 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "12 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "5m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Synchro flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11086",
+      "name": "TBN58",
+      "category_slug": "tbn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "4m",
+      "connector_type": "open end",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "12 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "12 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "4m, open end",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Synchro flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14710",
+      "name": "TBN58",
+      "category_slug": "tbn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.5m",
+      "connector_type": "M12 Plug",
+      "node_address": "v-signal",
+      "max_range": "0x05",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "1.5m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "v-signal, 0x05",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Synchro flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18563",
+      "name": "TBN58",
+      "category_slug": "tbn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.5m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x11",
+      "max_range": "",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "1.5m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x11",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Synchro flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Slewing angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "YE81715",
+      "name": "MH-II-GS60",
+      "category_slug": "mh-ii-gs60",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x0B",
+      "max_range": "32:1",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x0B, 32:1",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, synchro flange, robust anodized aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Extension and rope length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA16790",
+      "name": "MH-II-GS60",
+      "category_slug": "mh-ii-gs60",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.5m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x21",
+      "max_range": "64:1",
+      "resolution": "14 Bit/360°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360°",
+          ""
+        ],
+        [
+          "Connection",
+          "0.5m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x21, 64:1",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system, backlash-free gearbox",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, synchro flange, robust anodized aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Extension and rope length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14957",
+      "name": "GS66",
+      "category_slug": "inclination-encoder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x31",
+      "max_range": "±15°",
+      "resolution": "0.01°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.01°",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x31, ±15°, x/y",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "MEMS based system with Gyro sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □66mm, robust anodized aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Vehicle and platform angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA13147",
+      "name": "GS66",
+      "category_slug": "inclination-encoder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "4m",
+      "connector_type": "open end",
+      "node_address": "±15°",
+      "max_range": "x/y",
+      "resolution": "0.01°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.01°",
+          ""
+        ],
+        [
+          "Connection",
+          "4m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "±15°, x/y",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "MEMS based system with Gyro sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □66mm, robust anodized aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Vehicle and platform angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA13148",
+      "name": "GS66",
+      "category_slug": "inclination-encoder",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "10m",
+      "connector_type": "open end",
+      "node_address": "±15°",
+      "max_range": "x/y",
+      "resolution": "0.01°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0.01°",
+          ""
+        ],
+        [
+          "Connection",
+          "10m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "±15°, x/y",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "MEMS based system with Gyro sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Housing: □66mm, robust anodized aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Vehicle and platform angle measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15297",
+      "name": "Hg-free",
+      "category_slug": "tilt-switch",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "Without mounting plate",
+      "max_range": "",
+      "resolution": "0° to +180°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0° to +180°",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Without mounting plate",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Fluid based sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "63.5 x 45 x 33.5mm (LxWxH), robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of angles of inclination",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15298",
+      "name": "Hg-free",
+      "category_slug": "tilt-switch",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "Mounting plate",
+      "max_range": "",
+      "resolution": "0° to +180°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0° to +180°",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Mounting plate",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Fluid based sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "63.5 x 45 x 33.5mm (LxWxH), robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of angles of inclination",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12409",
+      "name": "Hg-free",
+      "category_slug": "tilt-switch",
+      "manufacturer": "",
+      "interface": "NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "Mounting plate",
+      "max_range": "",
+      "resolution": "0° to +180°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0° to +180°",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Mounting plate",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Fluid based sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "50 x 50 x 24mm (LxWxH), robust polyamid housing",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of angles of inclination",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14003",
+      "name": "QG40N",
+      "category_slug": "tilt-switch",
+      "manufacturer": "",
+      "interface": "2x NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "Mounting plate",
+      "max_range": "",
+      "resolution": "0 to +230°, -50 to +235°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2x NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0 to +230°, -50 to +235°",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Mounting plate",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "MEMS-Technology",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "50 x 40 x 25mm (LxWxH), robust arnite housing",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of angles of inclination",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA16042",
+      "name": "QG40N",
+      "category_slug": "tilt-switch",
+      "manufacturer": "",
+      "interface": "2x NO \"PNP\"",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "Mounting plate",
+      "max_range": "",
+      "resolution": "-60 to +245°, -7 to +7°",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2x NO \"PNP\"",
+          ""
+        ],
+        [
+          "Key Specification",
+          "-60 to +245°, -7 to +7°",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Mounting plate",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "MEMS-Technology",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "50 x 40 x 25mm (LxWxH), robust arnite housing",
+          ""
+        ],
+        [
+          "Application",
+          "Detection of angles of inclination",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18777",
+      "name": "HPT1746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA & 20...4mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "0...250bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA & 20...4mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...250bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18778",
+      "name": "HPT1746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA & 20...4mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "0...400bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA & 20...4mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...400bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18779",
+      "name": "HPT1746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA & 20...4mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "",
+      "max_range": "",
+      "resolution": "0...600bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA & 20...4mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...600bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA5762",
+      "name": "HDA4746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "600/1000bar",
+      "max_range": "",
+      "resolution": "0...600bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...600bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "600/1000bar",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA13547",
+      "name": "HDA4746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "600/600bar",
+      "max_range": "",
+      "resolution": "0...600bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...600bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "600/600bar",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "B-W730-09-00",
+      "name": "HDA4746",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "250/250bar",
+      "max_range": "",
+      "resolution": "0...250bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...250bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "250/250bar",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA5763",
+      "name": "MHS-1",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "2 x 4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "600/1000bar",
+      "max_range": "",
+      "resolution": "0...600bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "2 x 4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...600bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "600/1000bar",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, robust stainless-steel housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom and stabilizer pressure measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA4165",
+      "name": "MH-2",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "2-wire",
+      "max_range": "",
+      "resolution": "0...600bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...600bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "2-wire",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, fiberglass reinforced plastic housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom pressure measurement; attractive price-performance ratio",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "YE63041",
+      "name": "MH-2",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "2-wire",
+      "max_range": "",
+      "resolution": "0...400bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...400bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "2-wire",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, fiberglass reinforced plastic housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom pressure measurement; attractive price-performance ratio",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "MW013205",
+      "name": "MH-2",
+      "category_slug": "pressure-measurement",
+      "manufacturer": "",
+      "interface": "4...20mA",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
+      "node_address": "2-wire",
+      "max_range": "",
+      "resolution": "0...250bar",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "4...20mA",
+          ""
+        ],
+        [
+          "Key Specification",
+          "0...250bar",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "2-wire",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Metal thin-film sensor",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Mechanical connection: G1/4 A, fiberglass reinforced plastic housing",
+          ""
+        ],
+        [
+          "Application",
+          "Boom pressure measurement; attractive price-performance ratio",
+          ""
+        ],
+        [
+          "SIL Available",
+          "No",
+          ""
+        ]
+      ]
+    }
+  ],
+  "signal_devices": [
+    {
+      "part_number": "EEA6193",
+      "name": "HU",
+      "category_slug": "continuous-tone",
+      "manufacturer": "",
+      "voltage": "10...100V DC",
+      "specs": [
+        [
+          "Voltage",
+          "10...100V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "90dB",
+          ""
+        ],
+        [
+          "Connection",
+          "2m, open end",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone Frequency: 2000 to 3000 Hz",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=63mm, H=38mm, ABS housing, mounting with bracket",
+          ""
+        ],
+        [
+          "Notes",
+          "Used for maximum load warning",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11459",
+      "name": "HU",
+      "category_slug": "continuous-tone",
+      "manufacturer": "",
+      "voltage": "10...100V DC",
+      "specs": [
+        [
+          "Voltage",
+          "10...100V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "90dB",
+          ""
+        ],
+        [
+          "Connection",
+          "4m, open end",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone Frequency: 2000 to 3000 Hz",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=63mm, H=38mm, ABS housing, mounting with bracket",
+          ""
+        ],
+        [
+          "Notes",
+          "Used for maximum load warning",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6194",
+      "name": "BUS",
+      "category_slug": "continuous-tone",
+      "manufacturer": "",
+      "voltage": "9...30V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...30V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "98...106dB",
+          ""
+        ],
+        [
+          "Connection",
+          "1.2m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "H6-Horn",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone Frequency: 1200 to 1600 Hz",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "98x36x73mm (LxWxH), PA66+15%GF housing, mounting with housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Used for additional warning",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA6192",
+      "name": "HU",
+      "category_slug": "alternating-tone",
+      "manufacturer": "",
+      "voltage": "10...100V DC",
+      "specs": [
+        [
+          "Voltage",
+          "10...100V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "90dB",
+          ""
+        ],
+        [
+          "Connection",
+          "2m, open end",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone: Pulse; Frequency: 2600 to 3000 Hz",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=63mm, H=38mm, ABS housing, mounting with bracket",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11541",
+      "name": "HU",
+      "category_slug": "alternating-tone",
+      "manufacturer": "",
+      "voltage": "9...35V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...35V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "90dB",
+          ""
+        ],
+        [
+          "Connection",
+          "1m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "60 ON/OFF cycles/min or constant",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone: Pulse and constant; Frequency: 2300 to 3300 Hz",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=63mm, H=38mm, PA66+15%GF housing, mounting with bracket",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18599",
+      "name": "BUS",
+      "category_slug": "alternating-tone",
+      "manufacturer": "",
+      "voltage": "10…32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "10…32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "85dB",
+          ""
+        ],
+        [
+          "Connection",
+          "1m, open end",
+          ""
+        ],
+        [
+          "Additional Info",
+          "White Noise",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Tone: Pulse; Frequency: White Noise",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "98x43x73mm, PA66+15%GF housing, mounting with bracket",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15937",
+      "name": "PDH",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...36V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...36V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Green",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: White LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=101mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "High Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17496",
+      "name": "PDH",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...36V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...36V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Blue",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: White LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=101mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "High Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17497",
+      "name": "PDH",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...36V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...36V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Orange",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: White LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=101mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "High Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17498",
+      "name": "PDH",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...36V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...36V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "White",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: White LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=101mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "High Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17499",
+      "name": "PDH",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...36V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...36V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Red",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: White LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=101mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "High Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA5443",
+      "name": "PDL",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...35V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...35V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Orange",
+          ""
+        ],
+        [
+          "Connection",
+          "2.65m, open end",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: Orange LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=55mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Low Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA5443A",
+      "name": "PDL",
+      "category_slug": "strobe-light",
+      "manufacturer": "",
+      "voltage": "9...35V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...35V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Orange",
+          ""
+        ],
+        [
+          "Connection",
+          "0.2m, M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: Orange LED's",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=55mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Low Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17039",
+      "name": "PDL",
+      "category_slug": "steady-light",
+      "manufacturer": "",
+      "voltage": "20...30V DC",
+      "specs": [
+        [
+          "Voltage",
+          "20...30V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Orange",
+          ""
+        ],
+        [
+          "Connection",
+          "0.15m, M12 Plug",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=75mm, H=55mm, Polycarbonate housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Low Design",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15761",
+      "name": "GO410",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          1200,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Reverse; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 18W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Also available as working light",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA18613",
+      "name": "GO410",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          1200,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Reverse; Mounting: Hanging",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 18W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ],
+        [
+          "Notes",
+          "Also available as working light",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA15835",
+      "name": "GO420",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          2000,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Wide Flood; Mounting: Hanging",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 29W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14958",
+      "name": "GO420",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          2000,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Wide Flood; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 29W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA19970",
+      "name": "GO430",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          3000,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Wide Flood; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 44W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA11854",
+      "name": "SP4500",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          4200,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Low Beam; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5700K; Power 40W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA17513",
+      "name": "SP4500",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          4200,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "High Beam; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5700K; Power 40W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "YE80410",
+      "name": "PRO330",
+      "category_slug": "working-light",
+      "manufacturer": "",
+      "voltage": "9...32V DC",
+      "specs": [
+        [
+          "Voltage",
+          "9...32V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          3000,
+          ""
+        ],
+        [
+          "Connection",
+          "DT-2 (2-pin)",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Flood; Mounting: Standing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED; Colour temp 5000K; Power 31W",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Robust aluminium housing; Lens: Glass",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA12875",
+      "name": "TL50",
+      "category_slug": "tower-light",
+      "manufacturer": "",
+      "voltage": "12...30V DC",
+      "specs": [
+        [
+          "Voltage",
+          "12...30V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Red, Yellow and Green",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Red steady on, Yellow/Green flashing",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=45mm, H=97.8mm, ABS housing, Polycarbonate light segment",
+          ""
+        ]
+      ]
+    },
+    {
+      "part_number": "EEA14941",
+      "name": "TL50",
+      "category_slug": "tower-light",
+      "manufacturer": "",
+      "voltage": "12...30V DC",
+      "specs": [
+        [
+          "Voltage",
+          "12...30V DC",
+          ""
+        ],
+        [
+          "Key Specification",
+          "Red, Yellow and Green",
+          ""
+        ],
+        [
+          "Connection",
+          "M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "Red, Yellow, Green all steady on",
+          ""
+        ],
+        [
+          "Tone / Light Source",
+          "Light source: LED",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Ø=45mm, H=97.8mm, ABS housing, Polycarbonate light segment",
+          ""
+        ]
+      ]
+    }
+  ]
+}

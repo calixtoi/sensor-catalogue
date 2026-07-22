@@ -10,7 +10,8 @@ from django.db.models import Q
 from .forms import RegistrationForm, ComponentEditForm, SpecificationFormSet
 from .models import Category, Component, UserProfile
 
-# ── Terms & Abbreviations reference data ─────────────────────────────
+# ── General Information reference data ─────────────────────────────
+
 _TERMS_DATA = [
     {
         'heading': 'Communication & Electrical',
@@ -52,6 +53,39 @@ _TERMS_DATA = [
             ('✗ / ✔ EEA number list', 'List with more EEA numbers is not available / is available.'),
             ('ℹ Additional information', 'Additional information about this product group is available.'),
         ],
+    },
+]
+
+_STRATEGIC_FOCUS_DATA = [
+    'Use strategic main suppliers to bundle volume',
+    'Benefit from the easy use of already available Palfinger components',
+    'Global aligned component portfolio based on common controller architecture',
+    'Use preferred supplier for single sensor and signal devices types within the whole PALFINGER group',
+    'Bundle demands worldwide',
+    'Create homogeneous best prices worldwide',
+    'Purchase local for local to optimize supply chain',
+    'Long-term and sustainable supplier relationships',
+    'High quality standards and availability is a matter of course',
+]
+
+_CONTACT_INFO_DATA = [
+    {
+        'name': 'Harald Vierlinger',
+        'role': 'CoE Mechatronics - Head of Mechatronics Systems',
+        'phone': '+43 6216 7660 85579',
+        'email': 'H.Vierlinger@palfinger.com',
+    },
+    {
+        'name': 'Christian Danter',
+        'role': 'Global Supplier Management - Sourcing Group Lead Buyer SENSORS',
+        'phone': '+43 7746 2281 83556',
+        'email': 'C.Danter@palfinger.com',
+    },
+    {
+        'name': 'Tobias Braunsberger',
+        'role': 'Global Supplier Management - Sourcing Group Lead Buyer SIGNAL DEVICES',
+        'phone': '+43 7746 2281 83715',
+        'email': 'T.Braunsberger@palfinger.com',
     },
 ]
 
@@ -233,8 +267,17 @@ def category_list(request, slug):
     breadcrumbs = _build_breadcrumbs(category)
     all_root = Category.objects.filter(parent__isnull=True)
 
-    # Terms & Abbreviations page
-    terms_data = _TERMS_DATA if slug == 'terms-abbreviations' else None
+    # General Information pages: Terms, Strategic Focus, Contact Info
+    terms_data = None
+    strategic_focus_data = None
+    contact_info_data = None
+
+    if slug == 'terms-abbreviations':
+        terms_data = _TERMS_DATA
+    elif slug == 'strategic-focus':
+        strategic_focus_data = _STRATEGIC_FOCUS_DATA
+    elif slug == 'contact-information':
+        contact_info_data = _CONTACT_INFO_DATA
 
     return render(request, 'catalogue/category.html', {
         'category': category,
@@ -249,6 +292,8 @@ def category_list(request, slug):
         'col_resolution_label': col_resolution_label,
         'col_max_range_label': col_max_range_label,
         'terms_data': terms_data,
+        'strategic_focus_data': strategic_focus_data,
+        'contact_info_data': contact_info_data,
     })
 
 

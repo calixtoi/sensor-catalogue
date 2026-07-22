@@ -201,7 +201,46 @@
     </div>
 </div>
 {% endfor %}
-{% elif not subcategories and not components %}
+{% endif %}
+
+{# Strategic Focus #}
+{% if strategic_focus_data %}
+<h6 class="fw-bold text-muted text-uppercase mt-4 mb-3" style="letter-spacing:1px;font-size:0.78rem;">Strategic Focus</h6>
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <ul class="list-unstyled mb-0">
+            {% for point in strategic_focus_data %}
+            <li class="mb-2">
+                <span class="text-muted">{{ point }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{# Contact Information #}
+{% if contact_info_data %}
+<h6 class="fw-bold text-muted text-uppercase mt-4 mb-3" style="letter-spacing:1px;font-size:0.78rem;">Contact Information</h6>
+<div class="row g-3">
+    {% for contact in contact_info_data %}
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="fw-bold text-dark mb-1">{{ contact.name }}</h6>
+                <p class="small text-muted mb-2">{{ contact.role }}</p>
+                <div class="small">
+                    <div class="mb-1"><strong>Phone:</strong> <a href="tel:{{ contact.phone }}" class="text-danger">{{ contact.phone }}</a></div>
+                    <div><strong>Email:</strong> <a href="mailto:{{ contact.email }}" class="text-danger">{{ contact.email }}</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if not subcategories and not components and not terms_data and not strategic_focus_data and not contact_info_data %}
 <div class="text-center py-5 text-muted">
     <i class="bi bi-inbox fs-1"></i>
     <p class="mt-3">No components in this category yet.</p>
