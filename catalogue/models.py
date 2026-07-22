@@ -91,6 +91,15 @@ class Component(models.Model):
     max_range = models.CharField(max_length=100, blank=True, help_text='e.g. 3500mm')
     node_address = models.CharField(max_length=50, blank=True, help_text='CANopen node address e.g. 0x21')
 
+    # Fit / Matching data (cables, glands, etc.)
+    thread_size = models.CharField(max_length=20, blank=True, help_text='e.g. M20, M25, PG29')
+    diameter_min_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True, help_text='Clamping or accepted range min')
+    diameter_max_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True, help_text='Clamping or accepted range max')
+    outer_diameter_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True, help_text="Cable's outer diameter")
+    shielded = models.CharField(max_length=10, blank=True, help_text="'Yes', 'No', or blank")
+    is_primary_fitting = models.BooleanField(default=True, help_text='Gland=True, blind plug/cap/adaptor=False')
+    manufacturer_part_number = models.CharField(max_length=100, blank=True, db_index=True, help_text='Vendor/manufacturer part number')
+
     # Meta
     datasheet_url = models.URLField(blank=True)
     info_url = models.URLField(blank=True, help_text='Manufacturer product page or documentation URL')
@@ -227,6 +236,70 @@ class Specification(models.Model):
         if self.unit:
             return f'{self.value} {self.unit}'
         return self.value
+
+
+class ComponentFitOption(models.Model):
+    component = models.ForeignKey(
+        Component,
+        on_delete=models.CASCADE,
+        related_name='fit_options',
+    )
+    thread_size = models.CharField(max_length=20)
+    diameter_min_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
+    diameter_max_mm = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True)
+    raw_text = models.CharField(max_length=200, blank=True, help_text='Original source text, e.g. "M25 (9.0–17.0 mm)"')
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return f'{self.component.part_number} – {self.thread_size} ({self.diameter_min_mm}–{self.diameter_max_mm}mm)'
+
+
+class ComponentAccessoryLink(models.Model):
+    from_component = models.ForeignKey(
+        Component,
+        on_delete=models.CASCADE,
+        related_name='accessory_links_from',
+        help_text='Cable or component recommending an accessory',
+    )
+    to_component = models.ForeignKey(
+        Component,
+        on_delete=models.CASCADE,
+        related_name='accessory_links_to',
+        null=True,
+        blank=True,
+        help_text='Accessory component (resolved via manufacturer PN)',
+    )
+    unresolved_label = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text='Human-readable accessory label if not resolved to a component',
+    )
+    match_type = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text="e.g. 'Existing map', 'Connector/pole' (v2+), 'Shield/EMC' (v2+)",
+    )
+    recommendation = models.CharField(
+        max_length=50,
+        blank=True,
+        help_text="e.g. 'Mapped match', 'Possible — verify'",
+    )
+    source_text = models.CharField(
+        max_length=500,
+        blank=True,
+        help_text='Original fragment from source Excel',
+    )
+
+    class Meta:
+        ordering = ['from_component', 'unresolved_label', 'to_component']
+
+    def __str__(self):
+        if self.to_component:
+            return f'{self.from_component.part_number} → {self.to_component.part_number}'
+        return f'{self.from_component.part_number} → {self.unresolved_label}'
 
 
 class UserProfile(models.Model):

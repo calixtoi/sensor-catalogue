@@ -3,7 +3,8 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.db.models import Q
 from catalogue.models import Category, Component
-from .serializers import CategorySerializer, ComponentListSerializer, ComponentDetailSerializer
+from catalogue.matching import find_matching_glands_for_cable, find_matching_cables_for_gland
+from .serializers import CategorySerializer, ComponentListSerializer, ComponentDetailSerializer, MatchResultSerializer
 
 
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
@@ -48,3 +49,28 @@ class ComponentViewSet(viewsets.ReadOnlyModelViewSet):
                 Q(category__parent__slug=category_slug)
             )
         return qs
+
+    @action(detail=True, url_path='matches')
+    def matches(self, request, part_number=None):
+        """
+        Get compatible glands (for cables) or cables (for glands).
+        Returns matched components with fit scores and recommendations.
+        """
+        component = self.get_object()
+
+        compatible_glands = []
+        compatible_cables = []
+
+        if component.fit_options.exists():
+            # This is a cable; find compatible glands
+            compatible_glands = find_matching_glands_for_cable(component)
+        elif component.thread_size and component.category.slug.startswith('cable-glands-caps'):
+            # This is a gland; find compatible cables
+            compatible_cables = find_matching_cables_for_gland(component)
+
+        data = {
+            'compatible_glands': MatchResultSerializer(compatible_glands, many=True).data,
+            'compatible_cables': MatchResultSerializer(compatible_cables, many=True).data,
+        }
+
+        return Response(data)

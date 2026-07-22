@@ -4,7 +4,7 @@ from django.utils.html import format_html
 from import_export import resources, fields
 from import_export.admin import ImportExportModelAdmin
 from import_export.widgets import ForeignKeyWidget
-from .models import Category, Component, Specification, Datasheet, DatasheetSection, UserProfile
+from .models import Category, Component, Specification, Datasheet, DatasheetSection, UserProfile, ComponentFitOption, ComponentAccessoryLink
 from .pdf_parser import parse_pdf_datasheet
 
 
@@ -37,6 +37,21 @@ class DatasheetSectionInline(admin.TabularInline):
     ordering = ('section', 'order')
 
 
+class ComponentFitOptionInline(admin.TabularInline):
+    model = ComponentFitOption
+    extra = 1
+    fields = ('thread_size', 'diameter_min_mm', 'diameter_max_mm', 'raw_text', 'order')
+    ordering = ('order',)
+
+
+class ComponentAccessoryLinkInline(admin.TabularInline):
+    model = ComponentAccessoryLink
+    fk_name = 'from_component'
+    extra = 1
+    fields = ('to_component', 'unresolved_label', 'match_type', 'recommendation', 'source_text')
+    autocomplete_fields = ['to_component']
+
+
 # ── Resources (CSV import/export) ─────────────────────────────────────
 
 class ComponentResource(resources.ModelResource):
@@ -55,6 +70,8 @@ class ComponentResource(resources.ModelResource):
             'voltage', 'connector_type', 'cable_length',
             'housing_material', 'housing_dimensions',
             'colors', 'protection_degree', 'temperature_range',
+            'thread_size', 'diameter_min_mm', 'diameter_max_mm', 'outer_diameter_mm',
+            'shielded', 'is_primary_fitting', 'manufacturer_part_number',
         )
 
 
@@ -82,13 +99,13 @@ class ComponentAdmin(ImportExportModelAdmin):
         'part_number', 'name', 'category', 'interface', 'resolution',
         'connector_type', 'datasheet_count', 'is_active', 'updated_at',
     )
-    list_filter = ('category', 'is_active', 'interface', 'connector_type')
-    search_fields = ('part_number', 'name', 'description', 'interface', 'node_address')
+    list_filter = ('category', 'is_active', 'interface', 'connector_type', 'thread_size')
+    search_fields = ('part_number', 'name', 'description', 'interface', 'node_address', 'manufacturer_part_number')
     readonly_fields = ('created_at', 'updated_at')
-    inlines = [SpecificationInline, DatasheetInline]
+    inlines = [SpecificationInline, ComponentFitOptionInline, ComponentAccessoryLinkInline, DatasheetInline]
     fieldsets = (
         ('Identity', {
-            'fields': ('part_number', 'name', 'category', 'manufacturer', 'description', 'image', 'is_active'),
+            'fields': ('part_number', 'name', 'category', 'manufacturer', 'manufacturer_part_number', 'description', 'image', 'is_active'),
         }),
         ('Sensor / Interface', {
             'fields': ('interface', 'resolution', 'max_range', 'node_address'),
@@ -101,6 +118,10 @@ class ComponentAdmin(ImportExportModelAdmin):
         }),
         ('Connectivity', {
             'fields': ('connector_type', 'pin_configuration', 'cable_length'),
+        }),
+        ('Fit / Matching Data', {
+            'fields': ('thread_size', 'diameter_min_mm', 'diameter_max_mm', 'outer_diameter_mm', 'shielded', 'is_primary_fitting'),
+            'classes': ('collapse',),
         }),
         ('Signal Devices', {
             'fields': ('colors',),
@@ -285,6 +306,28 @@ class DatasheetSectionAdmin(admin.ModelAdmin):
     list_filter = ('section', 'datasheet__component__category')
     search_fields = ('datasheet__component__part_number', 'key', 'value')
     ordering = ('datasheet', 'section', 'order')
+
+
+# ── ComponentFitOption admin ───────────────────────────────────────
+
+@admin.register(ComponentFitOption)
+class ComponentFitOptionAdmin(admin.ModelAdmin):
+    list_display = ('component', 'thread_size', 'diameter_min_mm', 'diameter_max_mm', 'order')
+    list_filter = ('thread_size', 'component__category')
+    search_fields = ('component__part_number', 'thread_size', 'raw_text')
+    autocomplete_fields = ['component']
+    ordering = ('component', 'order')
+
+
+# ── ComponentAccessoryLink admin ────────────────────────────────
+
+@admin.register(ComponentAccessoryLink)
+class ComponentAccessoryLinkAdmin(admin.ModelAdmin):
+    list_display = ('from_component', 'to_component', 'unresolved_label', 'match_type', 'recommendation')
+    list_filter = ('match_type', 'recommendation', 'from_component__category')
+    search_fields = ('from_component__part_number', 'to_component__part_number', 'unresolved_label')
+    autocomplete_fields = ['from_component', 'to_component']
+    ordering = ('from_component', 'unresolved_label')
 
 
 # ── UserProfile admin ──────────────────────────────────────────────────

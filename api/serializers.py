@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from catalogue.models import Category, Component, Specification
+from catalogue.models import Category, Component, Specification, ComponentFitOption, ComponentAccessoryLink
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -17,6 +17,12 @@ class SpecificationSerializer(serializers.ModelSerializer):
         fields = ('id', 'key', 'value', 'unit', 'display_value', 'order')
 
 
+class ComponentFitOptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ComponentFitOption
+        fields = ('id', 'thread_size', 'diameter_min_mm', 'diameter_max_mm', 'raw_text', 'order')
+
+
 class ComponentListSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_root = serializers.CharField(source='category_root.name', read_only=True)
@@ -32,6 +38,9 @@ class ComponentListSerializer(serializers.ModelSerializer):
 
 class ComponentDetailSerializer(serializers.ModelSerializer):
     specifications = SpecificationSerializer(many=True, read_only=True)
+    fit_options = ComponentFitOptionSerializer(many=True, read_only=True)
+    accessory_links_from = ComponentAccessoryLinkSerializer(many=True, read_only=True)
+    accessory_links_to = ComponentAccessoryLinkSerializer(many=True, read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_slug = serializers.CharField(source='category.slug', read_only=True)
     category_root_name = serializers.CharField(source='category_root.name', read_only=True)
@@ -50,9 +59,35 @@ class ComponentDetailSerializer(serializers.ModelSerializer):
             'interface', 'resolution', 'max_range', 'node_address',
             'connector_type', 'pin_configuration', 'cable_length',
             'colors', 'datasheet_url',
-            'specifications', 'created_at', 'updated_at',
+            'thread_size', 'diameter_min_mm', 'diameter_max_mm', 'outer_diameter_mm',
+            'shielded', 'is_primary_fitting', 'manufacturer_part_number',
+            'specifications', 'fit_options', 'accessory_links_from', 'accessory_links_to',
+            'created_at', 'updated_at',
         )
 
     def get_subcategory_name(self, obj):
         sub = obj.subcategory
         return sub.name if sub else None
+
+
+class MatchResultSerializer(serializers.Serializer):
+    """Serializer for cable/gland compatibility match results."""
+    component = ComponentListSerializer(read_only=True)
+    fit_score = serializers.IntegerField()
+    recommendation = serializers.CharField()
+    thread_match = serializers.BooleanField()
+    od_match = serializers.CharField()
+    range_overlap = serializers.BooleanField()
+    primary = serializers.BooleanField()
+    notes = serializers.CharField()
+
+
+class ComponentAccessoryLinkSerializer(serializers.ModelSerializer):
+    to_component_data = ComponentListSerializer(source='to_component', read_only=True)
+
+    class Meta:
+        model = ComponentAccessoryLink
+        fields = (
+            'id', 'to_component', 'to_component_data', 'unresolved_label',
+            'match_type', 'recommendation', 'source_text',
+        )

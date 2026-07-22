@@ -9,6 +9,7 @@ from django.db.models import Q
 
 from .forms import RegistrationForm, ComponentEditForm, SpecificationFormSet
 from .models import Category, Component, UserProfile
+from .matching import find_matching_glands_for_cable, find_matching_cables_for_gland
 
 # ── General Information reference data ─────────────────────────────
 
@@ -325,6 +326,25 @@ def component_detail(request, part_number):
             break
         _cc = _cc.parent
 
+    # Compute matching results for cables and glands
+    compatible_glands = []
+    compatible_cables = []
+    recommended_accessories = []
+    used_in_cables = []
+
+    if component.fit_options.exists():
+        # This is a cable; find compatible glands
+        compatible_glands = find_matching_glands_for_cable(component)
+        # Also show recommended accessories
+        recommended_accessories = component.accessory_links_from.all()
+    elif component.thread_size and component.category.slug.startswith('cable-glands-caps'):
+        # This is a gland; find compatible cables
+        compatible_cables = find_matching_cables_for_gland(component)
+
+    # For accessories, show cables that recommend them
+    if component.category.slug.startswith('accessories--'):
+        used_in_cables = component.accessory_links_to.all()
+
     return render(request, 'catalogue/component_detail.html', {
         'component': component,
         'related_components': related,
@@ -334,6 +354,10 @@ def component_detail(request, part_number):
         'datasheet_sections': datasheet_sections,
         'measurement_label': measurement_label,
         'range_label': range_label,
+        'compatible_glands': compatible_glands,
+        'compatible_cables': compatible_cables,
+        'recommended_accessories': recommended_accessories,
+        'used_in_cables': used_in_cables,
     })
 
 
