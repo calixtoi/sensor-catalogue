@@ -83,6 +83,8 @@ def categorize_rotary_encoder(product_type):
         return 'tbn25'
     elif 'TBN58' in product_type:
         return 'tbn58'
+    elif 'TRN58' in product_type:
+        return 'trn58'
     elif 'MH-II-GS60' in product_type or 'MH II GS60' in product_type:
         return 'mh-ii-gs60'
     return None
@@ -250,11 +252,15 @@ def parse_signal_devices_sheet(ws):
         group = row_dict.get('Group')
         subgroup = row_dict.get('Subgroup')
         product_type = row_dict.get('Product Type')
+        connection = row_dict.get('Connection')
         category_slug = categorize_signal_device(group, subgroup)
 
         if not category_slug:
             print(f"WARNING: Could not categorize signal device {part_number} ({group}/{subgroup})")
             continue
+
+        # Parse connection into cable_length and connector_type
+        cable_length, connector_type = parse_connection(connection)
 
         item = {
             'part_number': part_number,
@@ -262,6 +268,8 @@ def parse_signal_devices_sheet(ws):
             'category_slug': category_slug,
             'manufacturer': '',  # Not in Excel
             'voltage': row_dict.get('Voltage', ''),
+            'cable_length': cable_length,
+            'connector_type': connector_type,
             'specs': build_specs({
                 'voltage': row_dict.get('Voltage', ''),
                 'key_spec': row_dict.get('Key Spec (SPL/Color/Lumen)', ''),

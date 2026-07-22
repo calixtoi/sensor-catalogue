@@ -2921,6 +2921,61 @@
       ]
     },
     {
+      "part_number": "EEA19255",
+      "name": "TRN58",
+      "category_slug": "trn58",
+      "manufacturer": "",
+      "interface": "CO-Safety",
+      "cable_length": "1.5m",
+      "connector_type": "M12 Plug",
+      "node_address": "0x05",
+      "max_range": "",
+      "resolution": "14 Bit/360° x 12 Bit Multiturn",
+      "voltage": "",
+      "specs": [
+        [
+          "Interface / Voltage",
+          "CO-Safety",
+          ""
+        ],
+        [
+          "Key Specification",
+          "14 Bit/360° x 12 Bit Multiturn",
+          ""
+        ],
+        [
+          "Connection",
+          "1.5m, M12 Plug",
+          ""
+        ],
+        [
+          "Additional Info",
+          "0x05",
+          ""
+        ],
+        [
+          "Sensing Principle",
+          "Magnetic sensor system",
+          ""
+        ],
+        [
+          "Housing / Dimensions",
+          "Flange diameter: 58mm, Clamping flange, robust aluminium housing",
+          ""
+        ],
+        [
+          "Application",
+          "Winch rope length measurement",
+          ""
+        ],
+        [
+          "SIL Available",
+          "Yes",
+          ""
+        ]
+      ]
+    },
+    {
       "part_number": "EEA14957",
       "name": "GS66",
       "category_slug": "inclination-encoder",
@@ -3903,6 +3958,8 @@
       "category_slug": "continuous-tone",
       "manufacturer": "",
       "voltage": "10...100V DC",
+      "cable_length": "2m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -3942,6 +3999,8 @@
       "category_slug": "continuous-tone",
       "manufacturer": "",
       "voltage": "10...100V DC",
+      "cable_length": "4m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -3981,6 +4040,8 @@
       "category_slug": "continuous-tone",
       "manufacturer": "",
       "voltage": "9...30V DC",
+      "cable_length": "1.2m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -4025,6 +4086,8 @@
       "category_slug": "alternating-tone",
       "manufacturer": "",
       "voltage": "10...100V DC",
+      "cable_length": "2m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -4059,6 +4122,8 @@
       "category_slug": "alternating-tone",
       "manufacturer": "",
       "voltage": "9...35V DC",
+      "cable_length": "1m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -4098,6 +4163,8 @@
       "category_slug": "alternating-tone",
       "manufacturer": "",
       "voltage": "10…32V DC",
+      "cable_length": "1m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -4137,6 +4204,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...36V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4176,6 +4245,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...36V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4215,6 +4286,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...36V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4254,6 +4327,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...36V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4293,6 +4368,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...36V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4332,6 +4409,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...35V DC",
+      "cable_length": "2.65m",
+      "connector_type": "open end",
       "specs": [
         [
           "Voltage",
@@ -4371,6 +4450,8 @@
       "category_slug": "strobe-light",
       "manufacturer": "",
       "voltage": "9...35V DC",
+      "cable_length": "0.2m",
+      "connector_type": "M12 Plug",
       "specs": [
         [
           "Voltage",
@@ -4410,6 +4491,8 @@
       "category_slug": "steady-light",
       "manufacturer": "",
       "voltage": "20...30V DC",
+      "cable_length": "0.15m",
+      "connector_type": "M12 Plug",
       "specs": [
         [
           "Voltage",
@@ -4449,6 +4532,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4493,6 +4578,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4537,6 +4624,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4576,6 +4665,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4615,6 +4706,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4654,6 +4747,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4693,6 +4788,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4732,6 +4829,8 @@
       "category_slug": "working-light",
       "manufacturer": "",
       "voltage": "9...32V DC",
+      "cable_length": "DT-2 (2-pin)",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4771,6 +4870,8 @@
       "category_slug": "tower-light",
       "manufacturer": "",
       "voltage": "12...30V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",
@@ -4810,6 +4911,8 @@
       "category_slug": "tower-light",
       "manufacturer": "",
       "voltage": "12...30V DC",
+      "cable_length": "M12 Plug",
+      "connector_type": "",
       "specs": [
         [
           "Voltage",

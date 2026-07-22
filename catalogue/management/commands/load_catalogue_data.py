@@ -325,6 +325,12 @@ class Command(BaseCommand):
                 'Robust anodized aluminium housing. '
                 'Used for extension and rope length measurement. SIL available.'
             ))
+        self.cats['trn58'] = _cat(
+            'TRN58', 'trn58', parent=multi_turn, order=2,
+            description=(
+                'Magnetic sensor system. Flange diameter: 58mm, Clamping flange. '
+                'Robust aluminium housing. Used for winch rope length measurement. SIL available.'
+            ))
 
         # ── Leaf / reference categories ───────────────────────────────
         self.cats['tank-sensor'] = tank
