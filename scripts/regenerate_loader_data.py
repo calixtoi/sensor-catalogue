@@ -20,13 +20,35 @@ except ImportError:
 
 
 def parse_connection(connection_str):
-    """Parse connection string like '0.2m, M12 Plug' → (cable_length, connector_type)."""
+    """
+    Parse connection string.
+    Examples:
+    - '0.2m, M12 Plug' → ('0.2m', 'M12 Plug')
+    - 'M12 Plug' → ('', 'M12 Plug')
+    - '2.65m, open end' → ('2.65m', 'open end')
+    - 'DT-2 (2-pin)' → ('', 'DT-2 (2-pin)')
+    """
     if not connection_str:
         return '', ''
+
     parts = [p.strip() for p in connection_str.split(',')]
-    cable_length = parts[0] if len(parts) > 0 else ''
-    connector_type = parts[1] if len(parts) > 1 else ''
-    return cable_length, connector_type
+
+    if len(parts) == 1:
+        # Single part: determine if it's cable length or connector type
+        single_part = parts[0]
+        # If it matches cable length pattern (number + m/mm), it's cable length
+        # Examples: "0.2m", "2.65m", "0.15m" or "50mm"
+        import re
+        if re.search(r'\d+\.?\d*\s*m(m)?', single_part, re.IGNORECASE):
+            return single_part, ''
+        # Otherwise it's a connector type
+        else:
+            return '', single_part
+    else:
+        # Multiple parts: first is cable length, rest is connector type
+        cable_length = parts[0]
+        connector_type = parts[1] if len(parts) > 1 else ''
+        return cable_length, connector_type
 
 
 def parse_additional_info(additional_info, interface=''):
